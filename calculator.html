@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="電商美妝網拍商業經營損益兩平（Break-Even）X 獲利敏感度動態試算機 - 馬紫慧企管財務決策工具" />
+  <title>商業經營損益兩平 X 獲利敏感度動態試算機｜馬紫慧企管專案</title>
+  <!-- 引入 Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #faf9f5;
+      --bg-card: #ffffff;
+      --ink: #26332f;
+      --muted: #687570;
+      --line: #dfe7e1;
+      --pale: #eef3ef;
+      --green-dark: #2f493d;
+      --green: #496c5b;
+      --green-hover: #3b5749;
+      --emerald: #10b981;
+      --emerald-bg: #ecfdf5;
+      --orange: #d97736;
+      --orange-bg: #fff7ed;
+      --rose: #ef4444;
+      --rose-bg: #fef2f2;
+      --shadow-sm: 0 4px 12px rgba(38, 51, 47, 0.04);
+      --shadow-md: 0 10px 25px rgba(38, 51, 47, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    /* 頂部導航與返回按鈕 */
+    .top-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--pale);
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .nav-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 32px auto 0;
+    }
+
+    /* 標題與情境說明區 */
+    .header-banner {
+      background: linear-gradient(135deg, #344f42 0%, #20352b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 38px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .header-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+    .badge-label {
+      display: inline-block;
+      background: rgba(217, 119, 54, 0.9);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .header-banner h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .header-banner p {
+      color: #c9dbd1;
+      font-size: 0.96rem;
+      max-width: 840px;
+    }
+
+    /* KPI 卡片網格 */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-card-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 利潤專用卡動態色調 */
+    .kpi-card.profit-positive {
+      border-left: 5px solid var(--emerald);
+      background: linear-gradient(180deg, #ffffff 0%, var(--emerald-bg) 100%);
+    }
+    .kpi-card.profit-positive .kpi-card-value {
+      color: #047857;
+    }
+    .kpi-card.profit-negative {
+      border-left: 5px solid var(--rose);
+      background: linear-gradient(180deg, #ffffff 0%, var(--rose-bg) 100%);
+    }
+    .kpi-card.profit-negative .kpi-card-value {
+      color: #b91c1c;
+    }
+
+    /* 主工作區 (左控制面板 + 右圖表) */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    /* 參數面板 */
+    .control-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-head {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-head h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .reset-btn:hover {
+      color: var(--orange);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .form-sublabel {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .num-input {
+      width: 140px;
+      background: var(--pale);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: right;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .num-input:focus {
+      border-color: var(--green);
+      background: #ffffff;
+    }
+    .unit-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 自訂滑桿 Slider */
+    .slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #d8e3dc;
+      outline: none;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: var(--green-hover);
+    }
+
+    /* 右側圖表區塊 */
+    .chart-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chart-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .chart-legend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      background: var(--pale);
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+    .chart-container-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 380px;
+      width: 100%;
+    }
+
+    /* AI 經營決策建議摘要區 */
+    .ai-advice-section {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      border-left: 6px solid var(--green);
+      margin-bottom: 32px;
+    }
+    .ai-advice-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .ai-advice-badge {
+      background: var(--green);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .ai-advice-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .ai-advice-content {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.75;
+      background: var(--pale);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .advice-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pillar-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .pillar-box h4 {
+      font-size: 0.9rem;
+      color: var(--green);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .pillar-box p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 財務指標定義科普卡 */
+    .glossary-section {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 30px;
+      margin-bottom: 32px;
+    }
+    .glossary-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .glossary-item {
+      font-size: 0.88rem;
+    }
+    .glossary-item strong {
+      color: var(--green);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .glossary-item p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* 頁尾 */
+    .tool-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* RWD 適配 */
+    @media (max-width: 1024px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .advice-pillars, .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+      .header-banner {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部返回列 -->
+  <nav class="top-nav">
+    <a href="index.html" class="back-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      返回馬紫慧個人履歷首頁
+    </a>
+    <span class="nav-tag">企管財務決策模型 · 專案成果展示 02</span>
+  </nav>
+
+  <main class="container">
+    <!-- 主題介紹橫幅 -->
+    <header class="header-banner">
+      <span class="badge-label">商業企管決策模型 · 動態敏感度工具</span>
+      <h1>電商美妝網拍「損益兩平 (Break-Even) X 獲利敏感度」試算機</h1>
+      <p>結合理論財務公式與現場商業營運實務：透過即時調節售價、單位變動成本、每月固定營運支出與預估銷量，精確計算安全邊際與獲利門檻，為美妝網拍創業者提供最即時的定價決策依據。</p>
+    </header>
+
+    <!-- 核心 KPI 4 欄展示區 -->
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card-title">
+          <span>損益兩平銷售量 (BEP)</span>
+          <span>🎯 門檻銷量</span>
+        </div>
+        <div class="kpi-card-value" id="kpi-bep-qty">0 件</div>
+        <div class="kpi-card-sub" id="kpi-cm-val">單位邊際貢獻：NT$ 0</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">
+          <span>損益兩平營業額</span>
+          <span>💰 門檻營收</span>
+        </div>
+        <div class="kpi-card-value" id="kpi-bep-revenue">NT$ 0</div>
+        <div class="kpi-card-sub" id="kpi-cm-ratio">邊際貢獻率 (CMR)：0%</div>
+      </div>
+
+      <div class="kpi-card" id="kpi-profit-card">
+        <div class="kpi-card-title">
+          <span>預估月淨利潤 / 虧損</span>
+          <span id="kpi-profit-badge">營運狀態</span>
+        </div>
+        <div class="kpi-card-value" id="kpi-profit-val">NT$ 0</div>
+        <div class="kpi-card-sub" id="kpi-mos-val">安全邊際率 (MoS)：0%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">
+          <span>預估月總營業額</span>
+          <span>📈 銷售規模</span>
+        </div>
+        <div class="kpi-card-value" id="kpi-total-revenue">NT$ 0</div>
+        <div class="kpi-card-sub" id="kpi-total-cost">預估總成本：NT$ 0</div>
+      </div>
+    </section>
+
+    <!-- 主儀表板：左側參數面板 + 右側圖表 -->
+    <div class="dashboard-layout">
+      <!-- 左側參數控制面板 -->
+      <section class="control-panel">
+        <div class="panel-head">
+          <h2>即時營運參數控制</h2>
+          <button class="reset-btn" id="btn-reset" title="恢復至電商美妝網拍預設數據">重設預設值</button>
+        </div>
+
+        <!-- 參數 1: 每件平均售價 -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div>
+              <div class="form-label">1. 商品平均售價 (Price)</div>
+              <div class="form-sublabel">美妝護膚、美甲或造型套裝平均定價</div>
+            </div>
+            <div class="input-row">
+              <input type="number" id="input-price" class="num-input" value="150" min="20" max="3000" step="5" />
+              <span class="unit-tag">元/件</span>
+            </div>
+          </div>
+          <input type="range" id="slider-price" class="slider" min="50" max="800" step="5" value="150" />
+        </div>
+
+        <!-- 參數 2: 每件單位變動成本 -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div>
+              <div class="form-label">2. 單位變動成本 (VC)</div>
+              <div class="form-sublabel">進貨批發成本、耗材包材、平台成交手續費</div>
+            </div>
+            <div class="input-row">
+              <input type="number" id="input-vc" class="num-input" value="60" min="5" max="2500" step="5" />
+              <span class="unit-tag">元/件</span>
+            </div>
+          </div>
+          <input type="range" id="slider-vc" class="slider" min="10" max="500" step="5" value="60" />
+        </div>
+
+        <!-- 參數 3: 每月固定營運成本 -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div>
+              <div class="form-label">3. 每月固定成本 (FC)</div>
+              <div class="form-sublabel">工作室倉儲租金、全職薪資、水電網路雜支</div>
+            </div>
+            <div class="input-row">
+              <input type="number" id="input-fc" class="num-input" value="120000" min="10000" max="1000000" step="1000" />
+              <span class="unit-tag">元/月</span>
+            </div>
+          </div>
+          <input type="range" id="slider-fc" class="slider" min="20000" max="400000" step="5000" value="120000" />
+        </div>
+
+        <!-- 參數 4: 預估每月銷售量 -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <div>
+              <div class="form-label">4. 預估每月銷售量 (Quantity)</div>
+              <div class="form-sublabel">預期單月網拍訂單累積銷售總件數</div>
+            </div>
+            <div class="input-row">
+              <input type="number" id="input-qty" class="num-input" value="2000" min="100" max="20000" step="50" />
+              <span class="unit-tag">件/月</span>
+            </div>
+          </div>
+          <input type="range" id="slider-qty" class="slider" min="200" max="6000" step="50" value="2000" />
+        </div>
+      </section>
+
+      <!-- 右側動態損益交叉圖表 -->
+      <section class="chart-panel">
+        <div class="chart-head">
+          <div class="chart-title">📊 損益兩平交叉分析圖 (CVP Model)</div>
+          <div class="chart-legend-badge">兩線交會點 ＝ 損益兩平點</div>
+        </div>
+        <div class="chart-container-wrap">
+          <canvas id="bepChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- AI 經營決策建議摘要區 -->
+    <section class="ai-advice-section">
+      <div class="ai-advice-header">
+        <span class="ai-advice-badge">AI 商業顧問觀點</span>
+        <h3 class="ai-advice-title">企管經營決策建議與敏感度診斷</h3>
+      </div>
+      <div class="ai-advice-content" id="ai-advice-text">
+        正在載入財務數據診斷...
+      </div>
+      <div class="advice-pillars">
+        <div class="pillar-box">
+          <h4>💡 定價槓桿策略</h4>
+          <p id="advice-pricing">適度提高售價 10% 能大幅降低損益兩平點銷量，是增厚獲利最顯著的槓桿手段。</p>
+        </div>
+        <div class="pillar-box">
+          <h4>📦 供應鏈與包材控管</h4>
+          <p id="advice-cost">將單位包材與進貨成本壓縮，可直接提高邊際貢獻率（CMR），拉大安全防禦縱深。</p>
+        </div>
+        <div class="pillar-box">
+          <h4>🏢 固定支出韌性</h4>
+          <p id="advice-fixed">在網拍創立初期採用精實倉儲或彈性外包，能壓低固定成本，降低淡季營運虧損風險。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 財務指標知識科普 -->
+    <section class="glossary-section">
+      <div class="glossary-title">📚 企管財務決策小辭典 (CVP Cost-Volume-Profit Analysis)</div>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <strong>1. 單位邊際貢獻 (Unit CM)</strong>
+          <p>公式：售價 (P) − 單位變動成本 (VC)。每賣出一件商品，能為公司賺取並用來分攤固定成本的毛利金額。</p>
+        </div>
+        <div class="glossary-item">
+          <strong>2. 損益兩平點 (Break-Even Point)</strong>
+          <p>公式：固定成本 (FC) ÷ 單位邊際貢獻 (CM)。在該銷售量下，總營收恰好等於總成本，公司不賺不賠。</p>
+        </div>
+        <div class="glossary-item">
+          <strong>3. 安全邊際率 (Margin of Safety)</strong>
+          <p>公式：(預估銷量 − 兩平銷量) ÷ 預估銷量。衡量當市場需求衰退多少百分比時，公司仍能保證不發生虧損。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tool-footer">
+      © 2026 馬紫慧｜萬能科技大學 企業管理系 · 財務管理與產業數據分析實務專案
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // DOM 元素選取
+      const inputPrice = document.getElementById("input-price");
+      const sliderPrice = document.getElementById("slider-price");
+      const inputVc = document.getElementById("input-vc");
+      const sliderVc = document.getElementById("slider-vc");
+      const inputFc = document.getElementById("input-fc");
+      const sliderFc = document.getElementById("slider-fc");
+      const inputQty = document.getElementById("input-qty");
+      const sliderQty = document.getElementById("slider-qty");
+      const btnReset = document.getElementById("btn-reset");
+
+      // KPI 卡片 DOM
+      const kpiBepQty = document.getElementById("kpi-bep-qty");
+      const kpiCmVal = document.getElementById("kpi-cm-val");
+      const kpiBepRevenue = document.getElementById("kpi-bep-revenue");
+      const kpiCmRatio = document.getElementById("kpi-cm-ratio");
+      const kpiProfitCard = document.getElementById("kpi-profit-card");
+      const kpiProfitVal = document.getElementById("kpi-profit-val");
+      const kpiProfitBadge = document.getElementById("kpi-profit-badge");
+      const kpiMosVal = document.getElementById("kpi-mos-val");
+      const kpiTotalRevenue = document.getElementById("kpi-total-revenue");
+      const kpiTotalCost = document.getElementById("kpi-total-cost");
+      const aiAdviceText = document.getElementById("ai-advice-text");
+
+      // 雙向同步滑桿與數值輸入框
+      function bindInputSlider(input, slider, onChange) {
+        input.addEventListener("input", function () {
+          slider.value = input.value;
+          onChange();
+        });
+        slider.addEventListener("input", function () {
+          input.value = slider.value;
+          onChange();
+        });
+      }
+
+      bindInputSlider(inputPrice, sliderPrice, recalculate);
+      bindInputSlider(inputVc, sliderVc, recalculate);
+      bindInputSlider(inputFc, sliderFc, recalculate);
+      bindInputSlider(inputQty, sliderQty, recalculate);
+
+      // 預設重設按鈕
+      btnReset.addEventListener("click", function () {
+        inputPrice.value = sliderPrice.value = 150;
+        inputVc.value = sliderVc.value = 60;
+        inputFc.value = sliderFc.value = 120000;
+        inputQty.value = sliderQty.value = 2000;
+        recalculate();
+      });
+
+      // 初始化 Chart.js
+      const ctx = document.getElementById("bepChart").getContext("2d");
+      let bepChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: "總營業額 (Total Revenue)",
+              borderColor: "#496c5b",
+              backgroundColor: "rgba(73, 108, 91, 0.08)",
+              borderWidth: 3,
+              fill: true,
+              tension: 0.1,
+              pointRadius: 2,
+              data: []
+            },
+            {
+              label: "總營運成本 (Total Cost)",
+              borderColor: "#d97736",
+              backgroundColor: "rgba(217, 119, 54, 0.08)",
+              borderWidth: 3,
+              fill: true,
+              tension: 0.1,
+              pointRadius: 2,
+              data: []
+            },
+            {
+              label: "固定成本 (Fixed Cost)",
+              borderColor: "#94a3b8",
+              borderDash: [5, 5],
+              borderWidth: 1.8,
+              fill: false,
+              pointRadius: 0,
+              data: []
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: {
+                boxWidth: 14,
+                font: { size: 12, weight: "bold" },
+                color: "#26332f",
+                padding: 16
+              }
+            },
+            tooltip: {
+              backgroundColor: "rgba(38, 51, 47, 0.95)",
+              padding: 12,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => `銷售量：${items[0].label} 件`,
+                label: function (context) {
+                  return ` ${context.dataset.label}：NT$ ${Number(context.parsed.y).toLocaleString()}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: "月銷售量 (件)",
+                color: "#687570",
+                font: { weight: "bold", size: 12 }
+              },
+              grid: { color: "#edf2ee" },
+              ticks: { color: "#687570" }
+            },
+            y: {
+              title: {
+                display: true,
+                text: "金額 (新台幣 NTD)",
+                color: "#687570",
+                font: { weight: "bold", size: 12 }
+              },
+              grid: { color: "#edf2ee" },
+              ticks: {
+                color: "#687570",
+                callback: function (val) {
+                  return "$" + (val >= 1000 ? (val / 1000).toLocaleString() + "k" : val);
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // 核心計算與邏輯連動
+      function recalculate() {
+        const P = parseFloat(inputPrice.value) || 0;
+        const VC = parseFloat(inputVc.value) || 0;
+        const FC = parseFloat(inputFc.value) || 0;
+        const Q = parseFloat(inputQty.value) || 0;
+
+        const CM = P - VC; // 單位邊際貢獻
+        const cmRatio = P > 0 ? (CM / P) * 100 : 0; // 邊際貢獻率
+
+        // 異常防呆：若變動成本 >= 售價
+        if (CM <= 0) {
+          kpiBepQty.textContent = "無法兩平";
+          kpiCmVal.textContent = `單位虧損：NT$ ${Math.abs(CM).toFixed(0)}`;
+          kpiBepRevenue.textContent = "無法計算";
+          kpiCmRatio.textContent = `邊際貢獻率為負 (${cmRatio.toFixed(1)}%)`;
+
+          const totalRev = P * Q;
+          const totalCost = FC + (VC * Q);
+          const profit = totalRev - totalCost;
+
+          kpiTotalRevenue.textContent = `NT$ ${Math.round(totalRev).toLocaleString()}`;
+          kpiTotalCost.textContent = `預估總成本：NT$ ${Math.round(totalCost).toLocaleString()}`;
+
+          kpiProfitCard.className = "kpi-card profit-negative";
+          kpiProfitBadge.textContent = "🚨 嚴重虧損";
+          kpiProfitVal.textContent = `-NT$ ${Math.abs(Math.round(profit)).toLocaleString()}`;
+          kpiMosVal.textContent = "每賣一件都在賠錢！";
+
+          aiAdviceText.innerHTML = `⚠️ <strong>警示：</strong>當前商品平均售價 (NT$ ${P}) 低於或等於單位變動成本 (NT$ ${VC})，單位邊際貢獻為負值！這代表「賣越多賠越多」，無法分攤任何固定支出。建議立即<strong>重新檢討進貨成本</strong>或<strong>調漲定價</strong>。`;
+          updateChartData(P, VC, FC, Q, 1000);
+          return;
+        }
+
+        // 正常財務計算
+        const bepQty = FC / CM; // 損益兩平銷量
+        const bepRevenue = bepQty * P; // 損益兩平營業額
+
+        const totalRevenue = P * Q;
+        const totalVariableCost = VC * Q;
+        const totalCost = FC + totalVariableCost;
+        const netProfit = totalRevenue - totalCost;
+
+        // 安全邊際率 Margin of Safety (MoS)
+        const marginOfSafetyRatio = Q > 0 ? ((Q - bepQty) / Q) * 100 : 0;
+
+        // 更新 KPI 卡片
+        kpiBepQty.textContent = `${Math.ceil(bepQty).toLocaleString()} 件`;
+        kpiCmVal.textContent = `單位邊際貢獻：NT$ ${CM.toFixed(1)}`;
+        kpiBepRevenue.textContent = `NT$ ${Math.round(bepRevenue).toLocaleString()}`;
+        kpiCmRatio.textContent = `邊際貢獻率 (CMR)：${cmRatio.toFixed(1)}%`;
+
+        kpiTotalRevenue.textContent = `NT$ ${Math.round(totalRevenue).toLocaleString()}`;
+        kpiTotalCost.textContent = `預估總成本：NT$ ${Math.round(totalCost).toLocaleString()}`;
+
+        // 利潤正負判斷
+        if (netProfit >= 0) {
+          kpiProfitCard.className = "kpi-card profit-positive";
+          kpiProfitBadge.textContent = "✅ 營運獲利";
+          kpiProfitVal.textContent = `+NT$ ${Math.round(netProfit).toLocaleString()}`;
+          kpiMosVal.textContent = `安全邊際率 (MoS)：${marginOfSafetyRatio.toFixed(1)}%`;
+        } else {
+          kpiProfitCard.className = "kpi-card profit-negative";
+          kpiProfitBadge.textContent = "❌ 尚未兩平";
+          kpiProfitVal.textContent = `-NT$ ${Math.abs(Math.round(netProfit)).toLocaleString()}`;
+          kpiMosVal.textContent = `距兩平尚缺 ${Math.ceil(bepQty - Q).toLocaleString()} 件`;
+        }
+
+        // 動態生成 AI 企管經營建議
+        generateAiAdvice(P, VC, FC, Q, CM, cmRatio, bepQty, netProfit, marginOfSafetyRatio);
+
+        // 更新 Chart.js 折線圖
+        updateChartData(P, VC, FC, Q, bepQty);
+      }
+
+      function generateAiAdvice(P, VC, FC, Q, CM, cmRatio, bepQty, netProfit, mos) {
+        let advice = "";
+        if (netProfit > 0) {
+          if (mos >= 35) {
+            advice = `🎉 <strong>營運狀態極佳！</strong>目前預估銷售量達 ${Q.toLocaleString()} 件，超過損益兩平點 (${Math.ceil(bepQty).toLocaleString()} 件)。<strong>安全邊際率高達 ${mos.toFixed(1)}%</strong>，具備強大的市場抗風險韌性。月淨利潤預估達 <strong>NT$ ${Math.round(netProfit).toLocaleString()}</strong>。建議可提撥部分利潤投資於品牌社群廣告或美妝新品研發，擴大市場佔有率。`;
+          } else {
+            advice = `👍 <strong>小幅獲利中：</strong>預估銷售量超過損益兩平點，預期每月可獲利 <strong>NT$ ${Math.round(netProfit).toLocaleString()}</strong>，安全邊際率為 <strong>${mos.toFixed(1)}%</strong>。目前的防禦縱深尚可，但若遇淡季可能跌入虧損區間。建議透過「滿額加價購」或「護膚彩妝組合包」提高客單價，進一步推升邊際貢獻。`;
+          }
+        } else {
+          const gap = Math.ceil(bepQty - Q);
+          advice = `⚠️ <strong>尚未跨過損益兩平門檻：</strong>目前每月預計虧損 <strong>NT$ ${Math.abs(Math.round(netProfit)).toLocaleString()}</strong>，距離損益兩平點尚缺 <strong>${gap.toLocaleString()} 件</strong> 銷售量。建議因應對策：① <strong>適度調高售價 8~15%</strong>（若售價調至 NT$ ${(P * 1.1).toFixed(0)}，兩平銷量將顯著降至約 ${Math.ceil(FC / (P * 1.1 - VC))} 件）；② <strong>控管固定支出</strong>，檢視工作室租金或採用部分外包彈性人力。`;
+        }
+        aiAdviceText.innerHTML = advice;
+      }
+
+      function updateChartData(P, VC, FC, Q, bepQty) {
+        // 動態決定 X 軸最大刻度點
+        const maxQty = Math.max(bepQty * 1.6, Q * 1.3, 1000);
+        const steps = 10;
+        const stepSize = Math.ceil(maxQty / steps);
+
+        const labels = [];
+        const dataRev = [];
+        const dataCost = [];
+        const dataFc = [];
+
+        for (let x = 0; x <= maxQty; x += stepSize) {
+          labels.push(x);
+          dataRev.push(Math.round(P * x));
+          dataCost.push(Math.round(FC + (VC * x)));
+          dataFc.push(Math.round(FC));
+        }
+
+        bepChart.data.labels = labels;
+        bepChart.data.datasets[0].data = dataRev;
+        bepChart.data.datasets[1].data = dataCost;
+        bepChart.data.datasets[2].data = dataFc;
+        bepChart.update();
+      }
+
+      // 初始化運算
+      recalculate();
+    });
+  </script>
+</body>
+</html>

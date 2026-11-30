@@ -572,6 +572,63 @@ a{color:inherit}
         </div>
       </div>
     </article>
+
+    <!-- 專案二：電商美妝網拍商業經營損益兩平 X 獲利敏感度動態試算機 -->
+    <article class="project-card" style="margin-top:28px;">
+      <div class="project-header">
+        <div>
+          <span class="project-badge" style="background:#d97736;">專案成果 02</span>
+          <h3 class="project-title">電商美妝網拍商業經營損益兩平 (Break-Even) X 獲利敏感度動態試算機</h3>
+          <p class="project-subtitle">結合理論財務公式與美妝網拍實務：售價、變動成本、每月固定營運支出與安全邊際即時敏感度分析模型</p>
+        </div>
+        <div class="project-tags">
+          <span class="chip">企管財務分析</span>
+          <span class="chip">CVP 損益兩平模型</span>
+          <span class="chip">獲利敏感度試算</span>
+          <span class="chip">互動式 Web 工具</span>
+        </div>
+      </div>
+
+      <p class="project-intro">
+        結合萬能科技大學企管系之財務管理決策理論與個人在時尚造型、美妝產業的背景，針對<strong>電商美妝網拍創業者</strong>打造專屬的動態損益兩平分析工具。使用者可即時調節商品平均售價（P）、單位變動成本（VC）、每月固定開銷（FC）與預估銷量（Q），系統即時連動計算<strong>損益兩平銷售量</strong>、<strong>門檻營業額</strong>、<strong>安全邊際率 (MoS)</strong>，並透過 Chart.js 繪製即時交叉折線圖與提供 AI 經營診斷建議。
+      </p>
+
+      <!-- 核心關鍵指標 (KPI) 預設值 -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">1,334 件</div>
+          <div class="kpi-label">損益兩平銷售量 (BEP)</div>
+          <div class="kpi-sub">售價 150 元 / 變動成本 60 元</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">NT$ 200,000</div>
+          <div class="kpi-label">損益兩平營業額 (月)</div>
+          <div class="kpi-sub">邊際貢獻率 (CMR) 達 60%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" style="color:#10b981;">+NT$ 60,000</div>
+          <div class="kpi-label">預估月淨利潤 (銷量 2,000 件)</div>
+          <div class="kpi-sub">安全邊際率達 33.3%（營運穩健）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">NT$ 120,000</div>
+          <div class="kpi-label">每月固定營運成本</div>
+          <div class="kpi-sub">門市/倉儲租金、人事薪資、水電雜費</div>
+        </div>
+      </div>
+
+      <!-- 開啟獨立工具按鈕與功能說明 -->
+      <div style="background:var(--pale); border-radius:16px; padding:24px; border:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h4 style="margin:0 0 6px; font-size:1.1rem; color:var(--ink);">🚀 即時互動試算機工具已上線！</h4>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">提供 4 組雙向連動滑桿、動態 Chart.js 損益交叉折線圖，以及 AI 經營診斷建議摘要。</p>
+        </div>
+        <a href="calculator.html" class="btn primary" style="background:#d97736; border-color:#d97736; font-size:0.95rem; padding:12px 22px; display:inline-flex; align-items:center; gap:8px;">
+          <span>開啟動態試算機工具</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1453,21 +1510,30 @@ document.addEventListener("DOMContentLoaded", function () {
         };
       }
 
-      // 2. 產業分析專案（重點引導跳轉）
-      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("桃園機場") || q.includes("運量") || q.includes("chart")) {
+      // 2. 產業與商業分析專案（雙專案引導）
+      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("損益") || q.includes("試算") || q.includes("美妝") || q.includes("chart") || q.includes("作品")) {
         const extraBtnHtml = `
           <div class="project-cta-card">
             <div class="project-cta-header">
-              <span>✈️ 桃園機場 2019-2024 營運與價值鏈研究</span>
+              <span>✈️ 專案一：桃園機場客貨運復甦趨勢分析</span>
             </div>
-            <a href="${ZIHUI_KB.project.anchorId}" class="project-cta-btn" onclick="window.closeAiChatWindow()">
-              👉 前往查看完整互動圖表與研究報告
+            <a href="#projects" class="project-cta-btn" onclick="window.closeAiChatWindow()">
+              👉 前往網頁專案展示區 (圖表與報告)
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="project-cta-card" style="margin-top:8px; border-color:rgba(217,119,54,0.4); background:rgba(217,119,54,0.15);">
+            <div class="project-cta-header" style="color:#f6ad55;">
+              <span>💄 專案二：電商美妝損益兩平動態試算機</span>
+            </div>
+            <a href="calculator.html" class="project-cta-btn" style="background:linear-gradient(135deg, #d97736, #b45309); border-color:#f6ad55;">
+              🚀 開啟獨立動態試算工具 (calculator.html)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
         `;
         return {
-          text: `【📊 重點專案成果：${ZIHUI_KB.project.title}】\n${ZIHUI_KB.project.subtitle}\n\n關鍵分析亮點：\n${ZIHUI_KB.project.highlights.join("\n")}\n\n本研究運用 Chart.js 動態繪製了雙軸趨勢圖與價值鏈結構環形圖，請點選下方按鈕直接跳轉至展示專區：`,
+          text: `【📊 馬紫慧的兩大核心企管數據專案成果】：\n\n1️⃣《機場運輸業產業分析與運量復甦趨勢報告》：以桃園機場為核心，運用 Chart.js 動態展示 2019-2024 年客運 4,490 萬人次復甦與價值鏈結構分析。\n\n2️⃣《電商美妝網拍商業損益兩平 X 獲利敏感度動態試算機》：結合 CVP 成本決策模型與 4 組即時滑桿，動態試算每月固定成本 12 萬、售價 150 元之安全邊際與獲利門檻！\n\n您可以點選下方按鈕直接前往瀏覽：`,
           html: extraBtnHtml
         };
       }
