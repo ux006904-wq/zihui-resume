@@ -1,0 +1,716 @@
+<!-- ========================================== -->
+<!-- 🤖 馬紫慧的個人 AI 數位履歷分身 Chatbot Widget 開始 -->
+<!-- ========================================== -->
+<div id="ai-resume-widget">
+  <!-- 浮動按鈕 (FAB) -->
+  <button id="ai-chat-toggle" aria-label="打開馬紫慧的 AI 數位分身對話">
+    <div class="fab-pulse"></div>
+    <div class="fab-icon">
+      <!-- 現代機器人向量圖示 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+        <circle cx="12" cy="5" r="2"></circle>
+        <path d="M12 7v4"></path>
+        <line x1="8" y1="16" x2="8" y2="16"></line>
+        <line x1="16" y1="16" x2="16" y2="16"></line>
+      </svg>
+    </div>
+    <span class="fab-tooltip">✨ 點我與紫慧的 AI 分身對話！</span>
+  </button>
+
+  <!-- 聊天視窗主體 -->
+  <div id="ai-chat-window" class="chat-hidden">
+    <!-- 頂部標題列 -->
+    <div class="chat-header">
+      <div class="header-info">
+        <div class="avatar-wrap">
+          <div class="avatar-status"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M12 7v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="header-title">馬紫慧的 AI 數位分身</h3>
+          <p class="header-subtitle">企管專業 & 機場產業分析顧問 • 在線中</p>
+        </div>
+      </div>
+      <button id="ai-chat-close" aria-label="關閉視窗">&times;</button>
+    </div>
+
+    <!-- 快速提問標籤區 (Chips) -->
+    <div class="quick-chips-wrapper">
+      <div class="quick-chips-label">💡 推薦提問</div>
+      <div class="quick-chips" id="quick-chips">
+        <button class="chip-btn" data-query="請自我介紹">👋 請自我介紹</button>
+        <button class="chip-btn" data-query="介紹你的產業分析專案">📊 介紹產業分析專案</button>
+        <button class="chip-btn" data-query="你的企管核心專長">🎯 企管核心專長</button>
+        <button class="chip-btn" data-query="未來的求職與職涯目標">🚀 未來職涯目標</button>
+      </div>
+    </div>
+
+    <!-- 訊息對話歷史區 -->
+    <div class="chat-messages" id="ai-messages-container">
+      <!-- 訊息由 JS 動態生成 -->
+    </div>
+
+    <!-- 輸入區塊 -->
+    <form class="chat-input-area" id="ai-chat-form">
+      <input type="text" id="ai-user-input" placeholder="輸入問題（例如：專案、經驗、專長、聯絡）..." autocomplete="off" />
+      <button type="submit" id="ai-send-btn" aria-label="發送訊息">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* ================= 科技感毛玻璃與綠色系契合樣式 ================= */
+  #ai-resume-widget {
+    --ai-theme-green: #496c5b;
+    --ai-theme-hover: #3b5749;
+    --ai-theme-orange: #d97736;
+    --ai-glow: rgba(73, 108, 91, 0.45);
+    --ai-gradient: linear-gradient(135deg, #496c5b 0%, #2f493d 100%);
+    --ai-bg-glass: rgba(18, 30, 25, 0.92);
+    --ai-card-bg: rgba(38, 51, 47, 0.85);
+    --ai-border: rgba(255, 255, 255, 0.12);
+    --ai-text-main: #f8fafc;
+    --ai-text-muted: #a3b8b0;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  /* 浮動按鈕與呼吸微光 */
+  #ai-chat-toggle {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: none;
+    background: var(--ai-gradient);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--ai-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+  #ai-chat-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(73, 108, 91, 0.65);
+  }
+  .fab-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid #5d8c75;
+    opacity: 0.8;
+    animation: ai-pulse 2.2s infinite cubic-bezier(0.24, 0, 0.38, 1);
+  }
+  @keyframes ai-pulse {
+    0% { transform: scale(0.95); opacity: 0.85; }
+    60% { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .fab-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .fab-tooltip {
+    position: absolute;
+    right: 74px;
+    white-space: nowrap;
+    background: var(--ai-bg-glass);
+    color: #e2e8f0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid var(--ai-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: 0.3s ease;
+  }
+  #ai-chat-toggle:hover .fab-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* 聊天視窗主體 */
+  #ai-chat-window {
+    position: absolute;
+    bottom: 78px;
+    right: 0;
+    width: 390px;
+    max-width: calc(100vw - 32px);
+    height: 600px;
+    max-height: calc(100vh - 120px);
+    background: var(--ai-bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--ai-border);
+    border-radius: 22px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(73, 108, 91, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  #ai-chat-window.chat-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85) translateY(20px);
+  }
+
+  /* 頂部 Header */
+  .chat-header {
+    padding: 16px 18px;
+    background: linear-gradient(180deg, rgba(41, 62, 53, 0.9) 0%, rgba(20, 32, 27, 0.6) 100%);
+    border-bottom: 1px solid var(--ai-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar-wrap {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--ai-gradient);
+    border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .avatar-wrap svg {
+    width: 22px;
+    height: 22px;
+  }
+  .avatar-status {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid #14201b;
+  }
+  .header-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ai-text-main);
+    letter-spacing: 0.02em;
+  }
+  .header-subtitle {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--ai-text-muted);
+  }
+  #ai-chat-close {
+    background: transparent;
+    border: none;
+    color: var(--ai-text-muted);
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.2s, transform 0.2s;
+  }
+  #ai-chat-close:hover {
+    color: #fff;
+    transform: scale(1.15);
+  }
+
+  /* 快速推薦問題 Chips (置頂於訊息區上方) */
+  .quick-chips-wrapper {
+    padding: 10px 14px 8px;
+    background: rgba(24, 38, 32, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .quick-chips-label {
+    font-size: 11px;
+    color: var(--ai-text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .quick-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .quick-chips::-webkit-scrollbar { display: none; }
+  .chip-btn {
+    white-space: nowrap;
+    background: rgba(49, 72, 62, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #d1e2da;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .chip-btn:hover {
+    background: var(--ai-theme-green);
+    border-color: #72a38b;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(73, 108, 91, 0.35);
+  }
+
+  /* 訊息區塊 */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar {
+    width: 5px;
+  }
+  .chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+  }
+  .msg-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .msg-row.user {
+    justify-content: flex-end;
+  }
+  .msg-bubble {
+    max-width: 84%;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    border-radius: 18px;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  .msg-row.ai .msg-bubble {
+    background: var(--ai-card-bg);
+    color: #edf2ee;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-left-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  }
+  .msg-row.user .msg-bubble {
+    background: var(--ai-gradient);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-top-right-radius: 4px;
+  }
+
+  /* 專案引導互動卡片 */
+  .project-cta-card {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(73, 108, 91, 0.25);
+    border: 1px solid rgba(114, 163, 139, 0.4);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .project-cta-header {
+    font-size: 12px;
+    color: #a3cfb8;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: linear-gradient(135deg, #496c5b, #3b5749);
+    border: 1px solid #72a38b;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .project-cta-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #57806c, #436353);
+    box-shadow: 0 6px 16px rgba(73, 108, 91, 0.45);
+  }
+  .project-cta-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 打字機思考動畫 */
+  .typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: var(--ai-card-bg);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background: #64967e;
+    border-radius: 50%;
+    animation: typing-blink 1.4s infinite ease-in-out both;
+  }
+  .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+  .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes typing-blink {
+    0%, 80%, 100% { transform: scale(0.4); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 輸入欄位 */
+  .chat-input-area {
+    padding: 12px 14px;
+    background: rgba(14, 24, 20, 0.96);
+    border-top: 1px solid var(--ai-border);
+    display: flex;
+    gap: 8px;
+  }
+  #ai-user-input {
+    flex: 1;
+    background: rgba(31, 46, 39, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 9px 16px;
+    color: #fff;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #ai-user-input:focus {
+    border-color: #64967e;
+  }
+  #ai-user-input::placeholder {
+    color: #728a80;
+  }
+  #ai-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--ai-gradient);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  #ai-send-btn:hover {
+    transform: scale(1.06);
+    background: #3b5749;
+  }
+  #ai-send-btn svg {
+    width: 16px;
+    height: 16px;
+    margin-left: -2px;
+  }
+
+  /* 手機版適配 (RWD) */
+  @media (max-width: 480px) {
+    #ai-resume-widget {
+      bottom: 16px;
+      right: 16px;
+    }
+    #ai-chat-window {
+      width: calc(100vw - 32px);
+      height: 78vh;
+      bottom: 72px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    // ========================================================
+    // 🧠 馬紫慧個人履歷 真實知識庫（依據網站實際內容，零捏造幻覺）
+    // ========================================================
+    const ZIHUI_KB = {
+      name: "馬紫慧 (MA ZI HUI)",
+      education: [
+        "萬能科技大學 企業管理科系（就讀中）",
+        "育達高中 時尚造型科（畢業）"
+      ],
+      careerObjective: "管理員 / 專案助理 / 營運行政",
+      personality: "做事細心負責、願意學習，重視團隊合作，能配合工作排程安排並維持高度執行力。",
+      skills: [
+        "顧客服務接待與外場應對",
+        "物流倉儲搬運、理貨盤點與包裝出貨",
+        "環境清潔與航空食品衛生安全管理（HACCP）",
+        "國境動植物檢疫協勤與宣導流程",
+        "產業與營運數據分析基礎（Chart.js 視覺化運用）",
+        "跨部門溝通與抗壓團隊協作"
+      ],
+      licenses: ["女子美髮證照", "女子美容證照", "美睫證照", "美甲證照"],
+      experiences: [
+        {
+          role: "機場動植物檢疫協勤（半年）",
+          desc: "協助動植物檢疫相關前線國境查驗作業與旅客法規宣導，維持防線作業順暢。"
+        },
+        {
+          role: "馬士基物流有限公司 作業人員（半年）",
+          desc: "負責貨物搬運、點貨、理貨盤點、品項核對及出貨包裝，維護倉儲動線與效率。"
+        },
+        {
+          role: "薩莉亞餐廳 外場人員（8 個月）",
+          desc: "顧客接待帶位、點餐配送、收銀結帳與清潔，於高抗壓尖峰時段保持優質服務。"
+        },
+        {
+          role: "華膳空廚 航勤支援作業員（1 個月）",
+          desc: "各航線飛機餐盒裝配、真空包裝、食品溫控檢測與落實 HACCP 衛生品管規範。"
+        }
+      ],
+      project: {
+        title: "機場運輸業產業分析與運量復甦趨勢報告",
+        subtitle: "以桃園國際機場為核心：2019-2024 年客貨運復甦趨勢、價值鏈結構與營運洞察",
+        anchorId: "#projects",
+        highlights: [
+          "📊 2024 客運量達 4,490 萬人次，恢復至疫情前 92.2%（年增 +27%）",
+          "✈️ 2024 航空貨運量達 225.4 萬公噸，穩居全球前十大貨運樞紐",
+          "📈 航機起降 24.2 萬架次，航空產業關聯乘數高達 2.84 倍",
+          "💡 洞察結合萬能企管專業與機場協勤/華膳空廚實務，剖析智慧動線與冷鏈物流"
+        ]
+      },
+      contact: {
+        phone: "0972-715-653",
+        email: "mazihui003@gmail.com",
+        location: "桃園市大園區和平西路70號"
+      }
+    };
+
+    // ========================================================
+    // 🤖 狀態與 DOM 選取
+    // ========================================================
+    const toggleBtn = document.getElementById("ai-chat-toggle");
+    const chatWindow = document.getElementById("ai-chat-window");
+    const closeBtn = document.getElementById("ai-chat-close");
+    const messagesContainer = document.getElementById("ai-messages-container");
+    const chatForm = document.getElementById("ai-chat-form");
+    const userInput = document.getElementById("ai-user-input");
+    const quickChips = document.getElementById("quick-chips");
+
+    let isFirstOpen = true;
+
+    // 開關視窗
+    function toggleChat() {
+      const isHidden = chatWindow.classList.toggle("chat-hidden");
+      if (!isHidden && isFirstOpen) {
+        isFirstOpen = false;
+        sendGreeting();
+      }
+      if (!isHidden) {
+        setTimeout(() => userInput.focus(), 300);
+      }
+    }
+
+    toggleBtn.addEventListener("click", toggleChat);
+    closeBtn.addEventListener("click", toggleChat);
+
+    // 關閉聊天窗輔助函式（專案跳轉時使用）
+    window.closeAiChatWindow = function() {
+      chatWindow.classList.add("chat-hidden");
+    };
+
+    // 新增訊息氣泡
+    function appendMessage(text, sender = "ai") {
+      const row = document.createElement("div");
+      row.className = `msg-row ${sender}`;
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      messagesContainer.appendChild(row);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      return bubble;
+    }
+
+    // 思考等待指示器
+    function showTypingIndicator() {
+      const row = document.createElement("div");
+      row.className = "msg-row ai typing-indicator-row";
+      row.innerHTML = `
+        <div class="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      `;
+      messagesContainer.appendChild(row);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      return row;
+    }
+
+    // 仿真打字機動畫輸出
+    function typewriteAiResponse(text, extraHtml = "") {
+      const indicator = showTypingIndicator();
+
+      setTimeout(() => {
+        indicator.remove();
+        const row = document.createElement("div");
+        row.className = "msg-row ai";
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+        row.appendChild(bubble);
+        messagesContainer.appendChild(row);
+
+        let i = 0;
+        const speed = 16;
+        function typeChar() {
+          if (i < text.length) {
+            bubble.textContent += text.charAt(i);
+            i++;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            setTimeout(typeChar, speed);
+          } else if (extraHtml) {
+            const extraDiv = document.createElement("div");
+            extraDiv.innerHTML = extraHtml;
+            bubble.appendChild(extraDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+          }
+        }
+        typeChar();
+      }, 400);
+    }
+
+    // 預設歡迎詞
+    function sendGreeting() {
+      const welcome = "你好！我是馬紫慧的 AI 數位分身 🤖，隨時為您介紹紫慧的企管專業與產業專案成果，想了解什麼呢？";
+      typewriteAiResponse(welcome);
+    }
+
+    // ========================================================
+    // 🧠 意圖辨識引擎（基於真實知識庫）
+    // ========================================================
+    function matchIntent(query) {
+      const q = query.toLowerCase().trim();
+
+      // 1. 自我介紹 / 學歷背景
+      if (q.includes("自我介紹") || q.includes("你是誰") || q.includes("簡介") || q.includes("學歷") || q.includes("學校") || q.includes("背景")) {
+        return {
+          text: `【關於馬紫慧 (MA ZI HUI)】\n\n🎓 學歷背景：\n• ${ZIHUI_KB.education[0]}\n• ${ZIHUI_KB.education[1]}\n\n🌟 個人特質：\n${ZIHUI_KB.personality}\n\n紫慧具備餐飲服務、物流倉儲整理、機場協勤查驗與空廚實務經驗，並致力於運用企業管理思維與數據分析探討航空物流與服務管理！`
+        };
+      }
+
+      // 2. 產業分析專案（重點引導跳轉）
+      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("桃園機場") || q.includes("運量") || q.includes("chart")) {
+        const extraBtnHtml = `
+          <div class="project-cta-card">
+            <div class="project-cta-header">
+              <span>✈️ 桃園機場 2019-2024 營運與價值鏈研究</span>
+            </div>
+            <a href="${ZIHUI_KB.project.anchorId}" class="project-cta-btn" onclick="window.closeAiChatWindow()">
+              👉 前往查看完整互動圖表與研究報告
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        `;
+        return {
+          text: `【📊 重點專案成果：${ZIHUI_KB.project.title}】\n${ZIHUI_KB.project.subtitle}\n\n關鍵分析亮點：\n${ZIHUI_KB.project.highlights.join("\n")}\n\n本研究運用 Chart.js 動態繪製了雙軸趨勢圖與價值鏈結構環形圖，請點選下方按鈕直接跳轉至展示專區：`,
+          html: extraBtnHtml
+        };
+      }
+
+      // 3. 企管核心專長 & 證照
+      if (q.includes("專長") || q.includes("技能") || q.includes("核心") || q.includes("能力") || q.includes("證照")) {
+        const skillList = ZIHUI_KB.skills.map(s => `• ${s}`).join("\n");
+        const licenseList = ZIHUI_KB.licenses.map(l => `🎖️ ${l}`).join("、");
+        return {
+          text: `【🎯 馬紫慧的核心企管與實務專長】\n\n${skillList}\n\n【📜 專業證照】：\n${licenseList}\n\n具備高度現場配合度與跨部門協作力，能兼顧前線執行與後台管理需求！`
+        };
+      }
+
+      // 4. 工作經歷
+      if (q.includes("工作") || q.includes("經驗") || q.includes("經歷") || q.includes("檢疫") || q.includes("馬士基") || q.includes("薩莉亞") || q.includes("華膳")) {
+        const expList = ZIHUI_KB.experiences.map(e => `🔹 ${e.role}\n   ${e.desc}`).join("\n\n");
+        return {
+          text: `【💼 工作經驗回顧】\n\n${expList}`
+        };
+      }
+
+      // 5. 求職與未來職涯目標
+      if (q.includes("目標") || q.includes("求職") || q.includes("職涯") || q.includes("應徵") || q.includes("職缺") || q.includes("未來")) {
+        return {
+          text: `【🚀 未來求職與職涯目標】\n\n🎯 應徵方向：${ZIHUI_KB.careerObjective}\n\n紫慧期望將萬能企管所學之數據分析與流程管理能力，結合在馬士基物流、機場動植物檢疫及華膳空廚累積的嚴謹執行力，協助團隊達成高效營運與優良品質！`
+        };
+      }
+
+      // 6. 聯絡方式
+      if (q.includes("聯絡") || q.includes("電話") || q.includes("email") || q.includes("信箱") || q.includes("地址") || q.includes("面試")) {
+        return {
+          text: `【📫 聯絡馬紫慧】\n\n• 電話：${ZIHUI_KB.contact.phone}\n• Email：${ZIHUI_KB.contact.email}\n• 地址：${ZIHUI_KB.contact.location}\n\n非常感謝您的關注，歡迎透過電話或 Email 進一步聯繫面談！`
+        };
+      }
+
+      // 預設 Fallback 回覆
+      return {
+        text: `我已收到您的提問！身為紫慧的 AI 數位分身，您可以直接點選上方的「推薦提問」，或詢問關於紫慧的「自我介紹」、「產業分析專案」、「工作經驗」或「職涯目標」喔！`
+      };
+    }
+
+    // 發送查詢
+    function handleQuery(queryText) {
+      if (!queryText.trim()) return;
+      appendMessage(queryText, "user");
+      userInput.value = "";
+
+      const res = matchIntent(queryText);
+      typewriteAiResponse(res.text, res.html || "");
+    }
+
+    // 表單發送
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleQuery(userInput.value);
+    });
+
+    // 快捷 Chips 點擊
+    quickChips.addEventListener("click", function (e) {
+      const chip = e.target.closest(".chip-btn");
+      if (chip) {
+        const query = chip.getAttribute("data-query");
+        handleQuery(query);
+      }
+    });
+  })();
+</script>
+<!-- ========================================== -->
+<!-- 🤖 馬紫慧的個人 AI 數位履歷分身 Chatbot Widget 結束 -->
+<!-- ========================================== -->
