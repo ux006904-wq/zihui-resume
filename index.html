@@ -629,6 +629,82 @@ a{color:inherit}
         </a>
       </div>
     </article>
+
+    <!-- 專案三：企業財報與營運多維度戰情室（Web BI Dashboard） -->
+    <article class="project-card" style="margin-top:28px;">
+      <div class="project-header">
+        <div>
+          <span class="project-badge" style="background:#2f493d;">專案成果 03</span>
+          <h3 class="project-title">統一超（2912）企業財報與營運多維度戰情室（Web BI Dashboard）</h3>
+          <p class="project-subtitle">近 8 季公開合併財報互動分析 × SheetJS 自訂 CSV / Excel 企業資料一鍵匯入</p>
+        </div>
+        <div class="project-tags">
+          <span class="chip">Web BI 戰情室</span>
+          <span class="chip">財務報表分析</span>
+          <span class="chip">Chart.js 雙軸圖表</span>
+          <span class="chip">SheetJS 資料匯入</span>
+        </div>
+      </div>
+
+      <p class="project-intro">
+        以<strong>統一超（2912）2024 Q1–2025 Q4 公開合併財報</strong>作為示範範例，打造純前端、免後端的互動式高階主管財報戰情室。支援<strong>年度／季度多選切片器</strong>即時連動 4 張財務 KPI 卡片、兩張 Chart.js 複合與獲利趨勢圖表及動態財務樞紐對照表（含年度小計與營收佔比）；並採用<strong>資料與介面分離設計</strong>，點擊匯入按鈕即可上傳自家公司 CSV / Excel，3 秒轉換為專屬營運看板。
+      </p>
+
+      <!-- 核心關鍵指標 (KPI) 預設摘要 -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">3,507.35 億</div>
+          <div class="kpi-label">2025 全年累計營業收入</div>
+          <div class="kpi-sub">較 2024 年成長 +3.79%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">1,205.41 億</div>
+          <div class="kpi-label">2025 全年營業毛利</div>
+          <div class="kpi-sub">較 2024 年成長 +4.43%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" style="color:#d97736;">34.37%</div>
+          <div class="kpi-label">2025 加權平均毛利率</div>
+          <div class="kpi-sub">較 2024 年提升 +0.21 pts</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">133.33 億</div>
+          <div class="kpi-label">2025 全年稅後淨利</div>
+          <div class="kpi-sub">較 2024 年變動 -2.98%</div>
+        </div>
+      </div>
+
+      <!-- 開啟獨立戰情室按鈕與功能說明 -->
+      <div style="background:var(--pale); border-radius:16px; padding:24px; border:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h4 style="margin:0 0 6px; font-size:1.1rem; color:var(--ink);">📊 互動式企業財報戰情室已上線！</h4>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">支援年度／季度交叉篩選、下載標準 CSV 範本、匯入企業內部 Excel，以及完整 PDF 報告列印。</p>
+        </div>
+        <a href="dashboard.html" class="btn primary" style="background:#2f493d; border-color:#2f493d; font-size:0.95rem; padding:12px 22px; display:inline-flex; align-items:center; gap:8px;">
+          <span>開啟企業財報戰情室</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+
+      <!-- 資料來源引用連結 -->
+      <div class="sources-box">
+        <div class="sources-title" style="font-size:.86rem; font-weight:700; color:var(--muted); margin-bottom:10px;">資料來源與查核連結：</div>
+        <div class="sources-list" style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="source-link" href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">
+            <span>台灣證券交易所 公開資訊觀測站（MOPS）</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a class="source-link" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">
+            <span>Goodinfo！統一超（2912）季度財報明細</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a class="source-link" href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">
+            <span>財報狗 統一超（2912）財務分析頁</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1510,8 +1586,8 @@ document.addEventListener("DOMContentLoaded", function () {
         };
       }
 
-      // 2. 產業與商業分析專案（雙專案引導）
-      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("損益") || q.includes("試算") || q.includes("美妝") || q.includes("chart") || q.includes("作品")) {
+      // 2. 產業與商業分析專案（三大專案引導）
+      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("損益") || q.includes("試算") || q.includes("美妝") || q.includes("chart") || q.includes("作品") || q.includes("戰情室") || q.includes("財報") || q.includes("儀表板") || q.includes("統一超") || q.includes("2912")) {
         const extraBtnHtml = `
           <div class="project-cta-card">
             <div class="project-cta-header">
@@ -1531,9 +1607,18 @@ document.addEventListener("DOMContentLoaded", function () {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
+          <div class="project-cta-card" style="margin-top:8px; border-color:rgba(73,108,91,0.5); background:rgba(73,108,91,0.18);">
+            <div class="project-cta-header" style="color:#b8d4c3;">
+              <span>📊 專案三：統一超（2912）企業財報多維度戰情室</span>
+            </div>
+            <a href="dashboard.html" class="project-cta-btn" style="background:linear-gradient(135deg, #496c5b, #2f493d); border-color:#8eb59f;">
+              📈 開啟企業財報戰情室 (dashboard.html)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
         `;
         return {
-          text: `【📊 馬紫慧的兩大核心企管數據專案成果】：\n\n1️⃣《機場運輸業產業分析與運量復甦趨勢報告》：以桃園機場為核心，運用 Chart.js 動態展示 2019-2024 年客運 4,490 萬人次復甦與價值鏈結構分析。\n\n2️⃣《電商美妝網拍商業損益兩平 X 獲利敏感度動態試算機》：結合 CVP 成本決策模型與 4 組即時滑桿，動態試算每月固定成本 12 萬、售價 150 元之安全邊際與獲利門檻！\n\n您可以點選下方按鈕直接前往瀏覽：`,
+          text: `【📊 馬紫慧的三大核心企管數據專案成果】：\n\n1️⃣《機場運輸業產業分析與運量復甦趨勢報告》：以桃園機場為核心，運用 Chart.js 動態展示 2019-2024 年客運 4,490 萬人次復甦與價值鏈結構分析。\n\n2️⃣《電商美妝網拍商業損益兩平 X 獲利敏感度動態試算機》：結合 CVP 成本決策模型與 4 組即時滑桿，動態試算每月固定成本 12 萬、售價 150 元之安全邊際與獲利門檻！\n\n3️⃣《統一超（2912）企業財報與營運多維度戰情室》：整合近 8 季公開合併財報，支援年度／季度切片篩選、Chart.js 雙軸複合圖與自訂 CSV / Excel 匯入！\n\n您可以點選下方按鈕直接前往瀏覽：`,
           html: extraBtnHtml
         };
       }
