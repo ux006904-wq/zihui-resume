@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
@@ -332,6 +332,7 @@ a{color:inherit}
     <a href="#about">關於我</a>
     <a href="#experience">工作經驗</a>
     <a href="#projects">專案成果</a>
+    <a href="pitch.html" style="color:var(--orange);font-weight:700">策略簡報</a>
     <a href="#education">學歷技能</a>
     <a href="#contact">聯絡方式</a>
   </nav>
@@ -705,6 +706,63 @@ a{color:inherit}
         </div>
       </div>
     </article>
+
+    <!-- 專案四：互動式商務策略提案網頁簡報（Web Pitch Deck） -->
+    <article class="project-card" style="margin-top:28px;">
+      <div class="project-header">
+        <div>
+          <span class="project-badge" style="background:#d97736;">專案成果 04</span>
+          <h3 class="project-title">🎨 互動式商務策略提案網頁簡報（Web Pitch Deck）</h3>
+          <p class="project-subtitle">統一超（2912）營收擴張 × 獲利品質優化｜麥肯錫 / BCG 顧問風格 6 頁全螢幕提案</p>
+        </div>
+        <div class="project-tags">
+          <span class="chip">Web Pitch Deck</span>
+          <span class="chip">SWOT 策略診斷</span>
+          <span class="chip">Chart.js 雙軸圖表</span>
+          <span class="chip">支援 PDF 匯出</span>
+        </div>
+      </div>
+
+      <p class="project-intro">
+        延續專案三之<strong>統一超（2912）2024 Q1–2025 Q4 公開合併財報數據</strong>，打造可全螢幕播放的<strong>6 頁互動式商務策略提案網頁簡報</strong>。內容依循「結論先行 → 財務趨勢洞察 → SWOT 四象限診斷 → 3 階段策略行動方案（Q1 ➔ Q2-Q3 ➔ Q4）→ 總結與引用出處」結構，支援鍵盤左右鍵 / 空白鍵切換、手機觸控滑動與一鍵列印匯出 A4 橫式 PDF。
+      </p>
+
+      <!-- 核心亮點摘要 -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">6 頁</div>
+          <div class="kpi-label">全螢幕互動投影片</div>
+          <div class="kpi-sub">支援鍵盤 ←/→、空白鍵與觸控滑動</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" style="color:#d97736;">35.01%</div>
+          <div class="kpi-label">近 8 季最高毛利率</div>
+          <div class="kpi-sub">2025 Q3 獲利結構創波段高點</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">3 階段</div>
+          <div class="kpi-label">年度策略執行路線圖</div>
+          <div class="kpi-sub">Q1 止血控費 ➔ Q2-Q3 旺季放大 ➔ Q4 防禦</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">A4 橫式</div>
+          <div class="kpi-label">一鍵匯出 PDF 簡報</div>
+          <div class="kpi-sub">保留完整圖表與可點擊來源連結</div>
+        </div>
+      </div>
+
+      <!-- 開啟全螢幕簡報按鈕與功能說明 -->
+      <div style="background:var(--pale); border-radius:16px; padding:24px; border:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h4 style="margin:0 0 6px; font-size:1.1rem; color:var(--ink);">🎬 互動式商務策略提案網頁簡報已上線！</h4>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">整合封面聲明、結論先行 KPI、Chart.js 趨勢圖、SWOT 分析、量化行動方案與完整參考資料出處。</p>
+        </div>
+        <a href="pitch.html" class="btn primary" style="background:#d97736; border-color:#d97736; font-size:0.95rem; padding:12px 22px; display:inline-flex; align-items:center; gap:8px;">
+          <span>▶ 進入全螢幕簡報</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1002,6 +1060,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="quick-chips" id="quick-chips">
         <button class="chip-btn" data-query="請自我介紹">👋 請自我介紹</button>
         <button class="chip-btn" data-query="介紹你的產業分析專案">📊 介紹產業分析專案</button>
+        <button class="chip-btn" data-query="介紹你的商務策略簡報">🎨 商務策略簡報</button>
         <button class="chip-btn" data-query="你的企管核心專長">🎯 企管核心專長</button>
         <button class="chip-btn" data-query="未來的求職與職涯目標">🚀 未來職涯目標</button>
       </div>
@@ -1586,8 +1645,8 @@ document.addEventListener("DOMContentLoaded", function () {
         };
       }
 
-      // 2. 產業與商業分析專案（三大專案引導）
-      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("損益") || q.includes("試算") || q.includes("美妝") || q.includes("chart") || q.includes("作品") || q.includes("戰情室") || q.includes("財報") || q.includes("儀表板") || q.includes("統一超") || q.includes("2912")) {
+      // 2. 產業與商業分析專案（四大專案引導）
+      if (q.includes("專案") || q.includes("產業分析") || q.includes("機場") || q.includes("損益") || q.includes("試算") || q.includes("美妝") || q.includes("chart") || q.includes("作品") || q.includes("戰情室") || q.includes("財報") || q.includes("儀表板") || q.includes("統一超") || q.includes("2912") || q.includes("簡報") || q.includes("pitch") || q.includes("提案") || q.includes("swot") || q.includes("策略")) {
         const extraBtnHtml = `
           <div class="project-cta-card">
             <div class="project-cta-header">
@@ -1616,9 +1675,18 @@ document.addEventListener("DOMContentLoaded", function () {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
+          <div class="project-cta-card" style="margin-top:8px; border-color:rgba(229,184,105,0.5); background:rgba(229,184,105,0.14);">
+            <div class="project-cta-header" style="color:#f6d38b;">
+              <span>🎨 專案四：統一超（2912）互動式商務策略提案簡報</span>
+            </div>
+            <a href="pitch.html" class="project-cta-btn" style="background:linear-gradient(135deg, #d97736, #9a4a16); border-color:#f6d38b;">
+              ▶ 進入全螢幕策略簡報 (pitch.html)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+          </div>
         `;
         return {
-          text: `【📊 馬紫慧的三大核心企管數據專案成果】：\n\n1️⃣《機場運輸業產業分析與運量復甦趨勢報告》：以桃園機場為核心，運用 Chart.js 動態展示 2019-2024 年客運 4,490 萬人次復甦與價值鏈結構分析。\n\n2️⃣《電商美妝網拍商業損益兩平 X 獲利敏感度動態試算機》：結合 CVP 成本決策模型與 4 組即時滑桿，動態試算每月固定成本 12 萬、售價 150 元之安全邊際與獲利門檻！\n\n3️⃣《統一超（2912）企業財報與營運多維度戰情室》：整合近 8 季公開合併財報，支援年度／季度切片篩選、Chart.js 雙軸複合圖與自訂 CSV / Excel 匯入！\n\n您可以點選下方按鈕直接前往瀏覽：`,
+          text: `【📊 馬紫慧的四大核心企管數據專案成果】：\n\n1️⃣《機場運輸業產業分析與運量復甦趨勢報告》：以桃園機場為核心，運用 Chart.js 動態展示 2019-2024 年客運 4,490 萬人次復甦與價值鏈結構分析。\n\n2️⃣《電商美妝網拍商業損益兩平 X 獲利敏感度動態試算機》：結合 CVP 成本決策模型與 4 組即時滑桿，動態試算每月固定成本 12 萬、售價 150 元之安全邊際與獲利門檻！\n\n3️⃣《統一超（2912）企業財報與營運多維度戰情室》：整合近 8 季公開合併財報，支援年度／季度切片篩選、Chart.js 雙軸複合圖與自訂 CSV / Excel 匯入！\n\n4️⃣《統一超（2912）互動式商務策略提案網頁簡報》：6 頁麥肯錫風格全螢幕簡報，涵蓋結論先行 KPI、財務趨勢洞察、SWOT 診斷與三階段量化行動方案（支援 PDF 匯出）！\n\n您可以點選下方按鈕直接前往瀏覽：`,
           html: extraBtnHtml
         };
       }

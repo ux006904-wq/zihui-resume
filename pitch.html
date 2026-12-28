@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="統一超（2912）商務策略提案互動式網頁簡報（Web Pitch Deck）｜馬紫慧 萬能科技大學 企業管理系" />
+<title>統一超（2912）商務策略提案簡報｜馬紫慧 Web Pitch Deck</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #1e2a26;
+    --ink-soft: #3a4a44;
+    --muted: #5f6f68;
+    --green: #2f493d;
+    --green-mid: #496c5b;
+    --green-light: #769c88;
+    --pale: #eef3ef;
+    --cream: #faf9f5;
+    --line: #d9e2dc;
+    --orange: #d97736;
+    --orange-soft: #fdf2e9;
+    --white: #ffffff;
+    --navy: #16221e;
+    --gold: #e5b869;
+    --shadow-lg: 0 24px 60px rgba(22, 34, 30, 0.14);
+    --shadow-sm: 0 6px 20px rgba(22, 34, 30, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== 頂部進度條 ===== */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 1000;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 16.666%;
+    background: linear-gradient(90deg, var(--green-light), var(--orange));
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ===== 頂部播放器控制列 ===== */
+  .deck-topbar {
+    position: fixed;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 58px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(22, 34, 30, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 900;
+    color: #eef3ef;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .deck-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .deck-logo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 10px rgba(217, 119, 54, 0.7);
+  }
+  .page-indicator {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #b8c9c0;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f3f7f4;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .top-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+  .top-btn.accent {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+  .top-btn.accent:hover {
+    background: #c26528;
+    border-color: #c26528;
+  }
+
+  /* ===== 簡報主舞台 ===== */
+  .deck-stage {
+    position: fixed;
+    top: 62px;
+    bottom: 64px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 28px;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    width: min(1220px, calc(100vw - 48px));
+    height: min(686px, calc(100vh - 166px));
+    min-height: 480px;
+    background: var(--cream);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(48px) scale(0.98);
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.4s;
+  }
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+  }
+  .slide.prev {
+    transform: translateX(-48px) scale(0.98);
+  }
+
+  /* 通用內容區 */
+  .slide-inner {
+    flex: 1;
+    padding: 34px 44px 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .slide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--orange);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .slide-kicker::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--orange);
+    display: inline-block;
+  }
+  .slide-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+  }
+  .slide-action-title {
+    margin: 0 0 20px;
+    font-size: 0.96rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .slide-action-title strong {
+    color: var(--green);
+  }
+
+  /* 頁尾引用來源條 */
+  .slide-footer {
+    padding: 10px 44px;
+    background: #eef3ef;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .source-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .source-links a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 1px dotted var(--green-mid);
+  }
+  .source-links a:hover {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  /* ===== Slide 1：封面頁 ===== */
+  .slide-cover {
+    background:
+      radial-gradient(circle at 88% 18%, rgba(217, 119, 54, 0.24), transparent 42%),
+      radial-gradient(circle at 12% 85%, rgba(118, 156, 136, 0.25), transparent 45%),
+      linear-gradient(135deg, #16221e 0%, #243830 52%, #2f493d 100%);
+    color: #ffffff;
+    position: relative;
+  }
+  .cover-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .cover-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 52px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #e6efe9;
+    width: fit-content;
+  }
+  .cover-eyebrow span {
+    color: var(--gold);
+  }
+  .cover-main {
+    margin: auto 0;
+    padding: 20px 0;
+    max-width: 820px;
+  }
+  .cover-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin: 0 0 18px;
+    letter-spacing: 0.02em;
+  }
+  .cover-title em {
+    font-style: normal;
+    color: #f3a66b;
+  }
+  .cover-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: #d0dfd6;
+    line-height: 1.65;
+    margin: 0;
+    max-width: 680px;
+  }
+  .cover-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item small {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9cb5a8;
+    margin-bottom: 4px;
+  }
+  .meta-item strong {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .cover-disclaimer {
+    max-width: 440px;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #dce7e0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(229, 184, 105, 0.35);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  /* ===== Slide 2：結論先行 KPI ===== */
+  .exec-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .exec-kpi-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--green);
+    border-radius: 16px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .exec-kpi-card.orange { border-top-color: var(--orange); }
+  .exec-kpi-card.mid { border-top-color: var(--green-mid); }
+  .kpi-tag {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .kpi-big {
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .kpi-big .unit {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: fit-content;
+    margin-bottom: 10px;
+  }
+  .kpi-delta.up { background: #e3f2ea; color: #1f6b45; }
+  .kpi-delta.warn { background: #fdf2e9; color: #b45309; }
+  .kpi-desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .exec-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+  .pillar-box {
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .pillar-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .pillar-box h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .pillar-box p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ===== Slide 3：財務表現與趨勢圖表 ===== */
+  .chart-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+  }
+  .chart-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+  }
+  .chart-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .chart-card-head h4 {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+  .chart-unit {
+    font-size: 0.74rem;
+    color: var(--muted);
+    background: var(--pale);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .canvas-holder {
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+  }
+  .insights-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .insight-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .insight-item.warn { border-left-color: var(--orange); }
+  .insight-item h5 {
+    margin: 0 0 4px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .insight-item p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .mini-stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mini-stat {
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .mini-stat.alt {
+    background: var(--orange-soft);
+    color: var(--ink);
+    border: 1px solid #f0cba9;
+  }
+  .mini-stat small {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+  .mini-stat strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  /* ===== Slide 4：SWOT 四象限 ===== */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+  .swot-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .swot-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .swot-s::before { background: #2f493d; }
+  .swot-w::before { background: #d97736; }
+  .swot-o::before { background: #3b82f6; }
+  .swot-t::before { background: #8b5cf6; }
+  .swot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .swot-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swot-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .swot-s .swot-badge { background: #2f493d; }
+  .swot-w .swot-badge { background: #d97736; }
+  .swot-o .swot-badge { background: #3b82f6; }
+  .swot-t .swot-badge { background: #8b5cf6; }
+  .swot-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.62;
+  }
+  .swot-card li { margin-bottom: 5px; }
+
+  /* ===== Slide 5：策略行動方案時間軸 ===== */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex: 1;
+    position: relative;
+  }
+  .phase-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .phase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .phase-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--green);
+    letter-spacing: 0.06em;
+  }
+  .phase-card.p2 .phase-pill { background: var(--green-mid); }
+  .phase-card.p3 .phase-pill { background: var(--orange); }
+  .phase-arrow {
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .phase-card h4 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  .phase-card ul {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.62;
+    flex: 1;
+  }
+  .phase-card li { margin-bottom: 6px; }
+  .phase-kpi {
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .phase-kpi small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .phase-kpi strong {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.4;
+    display: block;
+  }
+
+  .roadmap-note {
+    margin-top: 16px;
+    background: #1f332a;
+    color: #edf4ef;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Slide 6：總結與參考資料 ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+  }
+  .value-card {
+    background: linear-gradient(145deg, #243830, #2f493d);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .value-card h4 {
+    margin: 0 0 14px;
+    font-size: 1.15rem;
+    color: #f3a66b;
+  }
+  .value-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .value-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .value-item strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 3px;
+    color: #ffffff;
+  }
+  .value-item span {
+    font-size: 0.82rem;
+    color: #d4e2d9;
+    line-height: 1.48;
+  }
+  .summary-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--orange);
+    color: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .cta-pill.secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .cta-pill:hover { transform: translateY(-1px); opacity: 0.95; }
+
+  .refs-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+  }
+  .refs-card h4 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .ref-link-list {
+    display: grid;
+    gap: 10px;
+  }
+  .ref-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 14px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ref-item:hover {
+    border-color: var(--green);
+    background: #e4ede6;
+  }
+  .ref-item strong {
+    color: var(--green);
+    font-size: 0.88rem;
+  }
+  .ref-item span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+  .final-disclaimer {
+    margin-top: 14px;
+    background: var(--orange-soft);
+    border: 1px solid #f0cba9;
+    border-left: 4px solid var(--orange);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: #5c3a1e;
+  }
+
+  /* ===== 底部導覽列 ===== */
+  .deck-bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    background: rgba(22, 34, 30, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 900;
+    color: #d6e2db;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: var(--green-mid);
+    border-color: var(--green-light);
+  }
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.26);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.25s ease;
+  }
+  .dot.active {
+    width: 28px;
+    background: var(--orange);
+  }
+  .key-hint {
+    font-size: 0.78rem;
+    color: #9bb1a5;
+  }
+  .key-hint kbd {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-family: inherit;
+    color: #fff;
+  }
+
+  /* ===== RWD 響應式 ===== */
+  @media (max-width: 960px) {
+    html, body { overflow: auto; height: auto; }
+    .deck-stage {
+      position: static;
+      padding: 76px 14px 80px;
+      display: block;
+    }
+    .slide {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      display: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .slide.active { display: flex; }
+    .slide-inner, .cover-content { padding: 24px 20px; }
+    .slide-footer { padding: 10px 20px; }
+    .exec-kpi-grid,
+    .exec-pillars,
+    .chart-layout,
+    .swot-grid,
+    .roadmap-grid,
+    .summary-grid {
+      grid-template-columns: 1fr;
+    }
+    .swot-grid { grid-template-rows: auto; }
+    .key-hint { display: none; }
+    .topbar-actions .btn-text { display: none; }
+  }
+
+  /* ===== 列印 / 匯出 PDF ===== */
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    html, body {
+      width: auto;
+      height: auto;
+      overflow: visible !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .progress-track,
+    .deck-topbar,
+    .deck-bottombar {
+      display: none !important;
+    }
+    .deck-stage {
+      position: static !important;
+      display: block !important;
+      padding: 0 !important;
+    }
+    .slide {
+      position: relative !important;
+      width: 100% !important;
+      height: 185mm !important;
+      min-height: 0 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      box-shadow: none !important;
+      border: 1px solid #dfe7e1;
+      border-radius: 10px;
+      page-break-after: always;
+      break-after: page;
+      margin: 0 0 8mm 0 !important;
+      display: flex !important;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .slide-inner {
+      overflow: visible !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 頂部進度條 -->
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- 頂部導覽控制列 -->
+  <header class="deck-topbar">
+    <div class="topbar-left">
+      <div class="deck-logo">
+        <span class="deck-logo-dot"></span>
+        <span>統一超（2912）商務策略提案簡報</span>
+      </div>
+      <div class="page-indicator" id="pageIndicator">01 / 06</div>
+    </div>
+    <div class="topbar-actions">
+      <a class="top-btn" href="index.html" title="返回馬紫慧個人履歷首頁">🏠 <span class="btn-text">返回個人首頁</span></a>
+      <button class="top-btn" id="fullscreenBtn" type="button" title="切換全螢幕播放">⛶ <span class="btn-text">全螢幕播放</span></button>
+      <button class="top-btn accent" id="printBtn" type="button" title="列印或匯出為 PDF">📄 <span class="btn-text">列印 / 匯出 PDF</span></button>
+    </div>
+  </header>
+
+  <!-- 簡報主舞台 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ================= Slide 1：封面頁 ================= -->
+    <section class="slide slide-cover active" data-slide="1">
+      <div class="cover-grid-bg"></div>
+      <div class="cover-content">
+        <div class="cover-eyebrow">
+          <span>STRATEGY PITCH DECK</span> • 2026 商業軟體應用期末專題提案
+        </div>
+
+        <div class="cover-main">
+          <h1 class="cover-title">
+            統一超（2912）<br />
+            <em>營收擴張 × 獲利品質優化</em><br />
+            商務策略提案簡報
+          </h1>
+          <p class="cover-subtitle">
+            基於 2024 Q1–2025 Q4 公開合併財報數據（8 季實證），運用管理顧問分析框架（結論先行 → 財務趨勢洞察 → SWOT 診斷 → 3 階段策略路線圖），提出兼顧規模成長與營業利益率穩健的營運行動方案。
+          </p>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cover-meta">
+            <div class="meta-item">
+              <small>簡報者 / Presenter</small>
+              <strong>馬紫慧（MA ZI HUI）</strong>
+            </div>
+            <div class="meta-item">
+              <small>學系 / Department</small>
+              <strong>萬能科技大學 企業管理系</strong>
+            </div>
+            <div class="meta-item">
+              <small>報告日期 / Date</small>
+              <strong>2026 年 12 月</strong>
+            </div>
+            <div class="meta-item">
+              <small>分析標的 / Target</small>
+              <strong>統一超（2912.TW）</strong>
+            </div>
+          </div>
+
+          <div class="cover-disclaimer">
+            📌 本提案簡報以【統一超 (2912)】公開財報資訊作為商業分析與作品集展示範例；採模組化架構設計，未來應用於自家企業提案時，僅需替換資料即可快速套用。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Slide 2：結論先行 Executive Summary ================= -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="slide-kicker">Executive Summary • 結論先行</div>
+        <h2 class="slide-title">營收創新高且毛利率穩升，核心課題在「費用控管與 Q4 獲利防禦」</h2>
+        <p class="slide-action-title">
+          2025 全年合併營收突破 <strong>3,507.35 億元</strong>（YoY +3.79%），毛利結構持續優化；但營業利益率與稅後淨利小幅承壓，建議以「高毛利品類擴張、數位門市降本、淡季促銷節奏優化」作為下一年度三大主軸。
+        </p>
+
+        <div class="exec-kpi-grid">
+          <div class="exec-kpi-card">
+            <div>
+              <div class="kpi-tag">2025 全年累計營業收入</div>
+              <div class="kpi-big">3,507.35<span class="unit">億元</span></div>
+              <div class="kpi-delta up">▲ +3.79% 較 2024 年（3,379.33 億）</div>
+            </div>
+            <p class="kpi-desc">連續 4 季高於前年同期，2025 Q4 達 897.85 億元創近 8 季新高，顯示通路規模與鮮食／咖啡需求具強勁韌性。</p>
+          </div>
+
+          <div class="exec-kpi-card mid">
+            <div>
+              <div class="kpi-tag">2025 加權平均毛利率</div>
+              <div class="kpi-big">34.37<span class="unit">%</span></div>
+              <div class="kpi-delta up">▲ +0.21 pts 較 2024 年（34.16%）</div>
+            </div>
+            <p class="kpi-desc">全年營業毛利達 1,205.41 億元（+4.43%），其中 2025 Q3 毛利率觸及 35.01% 高點，反映產品組合優化奏效。</p>
+          </div>
+
+          <div class="exec-kpi-card orange">
+            <div>
+              <div class="kpi-tag">2025 全年稅後淨利</div>
+              <div class="kpi-big">133.33<span class="unit">億元</span></div>
+              <div class="kpi-delta warn">▼ -2.98% 較 2024 年（137.42 億）</div>
+            </div>
+            <p class="kpi-desc">全年營益率由 4.13% 微降至 3.97%（-0.16 pts），Q4 營益率 2.95% 為低谷，凸顯人力、租金與行銷費用需更精準控管。</p>
+          </div>
+        </div>
+
+        <div class="exec-pillars">
+          <div class="pillar-box">
+            <div class="pillar-num">1</div>
+            <h4>強化高毛利結構</h4>
+            <p>擴大鮮食、現煮飲品與自有品牌佔比，維持全年毛利率穩站 34.5% 以上，抵銷民生必需品價格競爭壓力。</p>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-num">2</div>
+            <h4>壓低營運費用率</h4>
+            <p>導入智慧排班、電子價卡與物流冷鏈路由優化，目標將單店人工與報廢耗損費用率年減 0.2～0.3 個百分點。</p>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-num">3</div>
+            <h4>Q4 獲利谷底修補</h4>
+            <p>檢視 2024 Q4 與 2025 Q4 營益率下滑結構，以 OPENPOINT 會員精準推播替代無差別折扣，守護 Q4 淨利表現。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>資料期間：2024 Q1–2025 Q4 公開合併財報（新台幣億元）｜本頁同步引用 dashboard.html 數據</span>
+        <div class="source-links">
+          <span>引用來源：</span>
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站 (MOPS)</a>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo (2912)</a>
+          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">財報狗 (2912)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Slide 3：財務表現與趨勢洞察 ================= -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div class="slide-kicker">Financial Performance • 財務表現與趨勢洞察</div>
+        <h2 class="slide-title">近 8 季營收穩步墊高，但 Q3～Q4 呈現「營收創高、毛利與營益率分化」</h2>
+        <p class="slide-action-title">
+          觀察雙軸趨勢圖：營收曲線呈長期上升趨勢，毛利率區間維持於 <strong>33.90%–35.01%</strong>；然而每年 Q4 均受季節性費用與促銷影響，營益率明顯回落至 <strong>2.95%–3.43%</strong>。
+        </p>
+
+        <div class="chart-layout">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h4>統一超（2912）2024 Q1–2025 Q4 營業收入 vs. 毛利率趨勢</h4>
+              <span class="chart-unit">長條：億元 ｜ 折線：%</span>
+            </div>
+            <div class="canvas-holder">
+              <canvas id="pitchFinanceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="insights-col">
+            <div class="insight-item">
+              <h5>📈 洞察一：營收量體具穩健防禦力</h5>
+              <p>8 季營收由 2024 Q1 的 810.71 億元成長至 2025 Q4 的 897.85 億元，累計增幅達 <strong>+10.75%</strong>，每季皆較前年同期正成長。</p>
+            </div>
+            <div class="insight-item">
+              <h5>💎 洞察二：Q3 為獲利能力黃金季度</h5>
+              <p>2025 Q3 受惠夏季冰品、飲品與觀光人流帶動，毛利率攀升至 <strong>35.01%</strong>（近 8 季最高），單季營業毛利突破 311.33 億元。</p>
+            </div>
+            <div class="insight-item warn">
+              <h5>⚠️ 洞察三：Q4 費用壓力侵蝕淨利</h5>
+              <p>2025 Q4 雖創下 897.85 億營收新高，但營業利益僅 26.49 億元（營益率 2.95%，較 Q3 大減 1.31 pts），顯示年底促銷與人事／折舊費用需加強控管。</p>
+            </div>
+            <div class="mini-stat-strip">
+              <div class="mini-stat">
+                <small>2025 全年營業利益</small>
+                <strong>139.31 億 (-0.30%)</strong>
+              </div>
+              <div class="mini-stat alt">
+                <small>近 8 季最高毛利率</small>
+                <strong>35.01% (2025 Q3)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>資料期間：2024 Q1–2025 Q4（共 8 季）｜金額單位：新台幣億元</span>
+        <div class="source-links">
+          <span>引用來源：</span>
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站 (MOPS)</a>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo (2912)</a>
+          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">財報狗 (2912)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Slide 4：SWOT / 商業機會診斷 ================= -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div class="slide-kicker">Strategic Diagnosis • SWOT / 商業機會診斷</div>
+        <h2 class="slide-title">善用通路密度與會員數據優勢，正面迎擊成本通膨與同業搶客</h2>
+        <p class="slide-action-title">
+          結合財務報表結構與零售物流實務視角，盤點統一超（2912）在<strong>規模經濟、費用結構、數位轉型與外部風險</strong>四個構面的策略位置。
+        </p>
+
+        <div class="swot-grid">
+          <div class="swot-card swot-s">
+            <div class="swot-head">
+              <div class="swot-title"><span class="swot-badge">S</span> 優勢 Strengths</div>
+            </div>
+            <ul>
+              <li><strong>門市網絡與品牌護城河：</strong>台灣超商龍頭規模經濟，帶動 2025 年營收達 3,507.35 億元、毛利率穩守 34.37%。</li>
+              <li><strong>高頻剛需產品組合：</strong>CITY 系列現煮咖啡、鮮食與代收服務創造穩定客流與高毛利交叉購買。</li>
+              <li><strong>集團冷鏈物流綜效：</strong>完整倉儲配送與溫控品管體系，支撐鮮食新品快速導入全台據點。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-w">
+            <div class="swot-head">
+              <div class="swot-title"><span class="swot-badge">W</span> 劣勢 Weaknesses</div>
+            </div>
+            <ul>
+              <li><strong>營運費用槓桿偏高：</strong>2025 營益率僅 3.97%（較 2024 年下滑 0.16 pts），人力薪資、電費與折舊對淨利敏感度高。</li>
+              <li><strong>Q4 獲利波動明顯：</strong>連續兩年 Q4 營益率跌至 2.95%–3.43%，年底促銷活動的邊際獲利貢獻偏弱。</li>
+              <li><strong>鮮食報廢與盤點損耗：</strong>品項多元雖拉高來客，但部分離峰門市仍面臨即期品折價與庫存去化壓力。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-o">
+            <div class="swot-head">
+              <div class="swot-title"><span class="swot-badge">O</span> 機會 Opportunities</div>
+            </div>
+            <ul>
+              <li><strong>AI 預測補貨與智慧訂貨：</strong>依天氣、商圈與活動數據優化鮮食訂量，降低缺貨與報廢成本。</li>
+              <li><strong>會員生態系精準行銷：</strong>深化 OPENPOINT 數據分群，將普發式折扣轉為高回購、高客單價的個人化推播。</li>
+              <li><strong>跨境旅遊與機場商圈復甦：</strong>搭上桃園機場客運復甦熱潮（年達 4,490 萬人次），擴大觀光與交通節點門市營收。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-t">
+            <div class="swot-head">
+              <div class="swot-title"><span class="swot-badge">T</span> 威脅 Threats</div>
+            </div>
+            <ul>
+              <li><strong>基本工資與能源成本上升：</strong>持續推升門市人事、冷鏈冷藏設備電費與末梢物流配送成本。</li>
+              <li><strong>同業與電商跨界競爭：</strong>全家、量販超市及外送平台積極切入即食餐飲與寄取件，稀釋單店流量。</li>
+              <li><strong>人口結構與少子化趨勢：</strong>門市第一線排班與人力招募難度逐年提高，需加速自動化設備導入。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>分析依據：統一超（2912）近 8 季財報與台灣便利商店營運特性</span>
+        <div class="source-links">
+          <span>引用來源：</span>
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站 (MOPS)</a>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo (2912)</a>
+          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">財報狗 (2912)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Slide 5：具體策略行動方案 ================= -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div class="slide-kicker">Action Plan • 具體策略行動方案</div>
+        <h2 class="slide-title">三階段執行路線圖：先止血控費，再以數據放大利潤率</h2>
+        <p class="slide-action-title">
+          以 12 個月為執行週期（<strong>Q1 ➔ Q2-Q3 ➔ Q4</strong>），每階段綁定可量化的財務與營運 KPI，確保策略提案能直接落地並回饋財報表現。
+        </p>
+
+        <div class="roadmap-grid">
+          <div class="phase-card p1">
+            <div>
+              <div class="phase-top">
+                <span class="phase-pill">PHASE 1｜Q1 體質診斷與止血</span>
+                <span class="phase-arrow">➔</span>
+              </div>
+              <h4>費用結構盤點 × 示範店導入</h4>
+              <ul>
+                <li>建立各區域門市「人事／水電／報廢」費用佔比戰情儀表板，找出前 15% 高耗損門市。</li>
+                <li>導入 AI 鮮食訂貨建議與電子價卡試點，簡化第一線換標與盤點工時。</li>
+                <li>重新檢視低毛利促銷檔期，設定單檔毛利率門檻（不低於 33%）。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <small>階段量化 KPI</small>
+              <strong>試點門市報廢率降低 10%<br />每店每週省下 6 小時人工工時</strong>
+            </div>
+          </div>
+
+          <div class="phase-card p2">
+            <div>
+              <div class="phase-top">
+                <span class="phase-pill">PHASE 2｜Q2-Q3 旺季毛利放大</span>
+                <span class="phase-arrow">➔</span>
+              </div>
+              <h4>高毛利品類 × 會員精準經營</h4>
+              <ul>
+                <li>鎖定夏季飲品與鮮食旺季，推出「咖啡＋主餐」動態搭售組合拉高客單價。</li>
+                <li>運用 OPENPOINT 消費軌跡進行分群推播，提高高價值會員月回訪頻次。</li>
+                <li>強化交通樞紐（如機場、高鐵）與工業區門市冷鏈補貨頻率，減少尖峰缺貨。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <small>階段量化 KPI</small>
+              <strong>Q2–Q3 平均毛利率達 34.8%+<br />會員客單價年增 +5% 以上</strong>
+            </div>
+          </div>
+
+          <div class="phase-card p3">
+            <div>
+              <div class="phase-top">
+                <span class="phase-pill">PHASE 3｜Q4 獲利谷底防禦</span>
+                <span class="phase-arrow">✓</span>
+              </div>
+              <h4>全通路規模複製 × 績效複盤</h4>
+              <ul>
+                <li>將 Phase 1 驗證成功的智慧排班與節能控溫 SOP 全面複製至主力門市。</li>
+                <li>Q4 年終活動改採「點數加碼＋預購免囤貨」策略，壓低無效折扣與庫存成本。</li>
+                <li>建立年度財務預測與季度滾動檢討機制，對齊損益兩平安全邊際控管。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <small>階段量化 KPI</small>
+              <strong>Q4 營益率回升至 3.30%+<br />全年稅後淨利重返正成長 (+4%)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-note">
+          <span>💡 <strong>模組化工具串聯：</strong>本提案之營收與成本敏感度假設，可搭配本站「<strong>損益兩平動態試算機 (calculator.html)</strong>」進行折價與毛利率壓力測試；財務數據可隨時匯入「<strong>企業財報戰情室 (dashboard.html)</strong>」即時追蹤 KPI。</span>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>行動方案目標為模擬策略建議，實際執行需依公司內部預算與門市條件滾動調整</span>
+        <div class="source-links">
+          <span>引用來源：</span>
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站 (MOPS)</a>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo (2912)</a>
+          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">財報狗 (2912)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Slide 6：總結與參考資料出處 ================= -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <div class="slide-kicker">Summary & References • 總結與參考資料出處</div>
+        <h2 class="slide-title">從「數據透明」走向「獲利決策」，打造可複製的企管分析框架</h2>
+        <p class="slide-action-title">
+          本提案整合<strong>個人履歷作品集、產業分析、損益敏感度試算、Web BI 戰情室</strong>四大模組，展現企管專業與商業軟體實戰力。
+        </p>
+
+        <div class="summary-grid">
+          <div class="value-card">
+            <div>
+              <h4>🏆 核心策略價值總結</h4>
+              <div class="value-list">
+                <div class="value-item">
+                  <strong>1. 規模與品質並重</strong>
+                  <span>在 2025 營收 3,507.35 億元的穩固基礎上，透過產品組合優化維持 34.37% 以上毛利率。</span>
+                </div>
+                <div class="value-item">
+                  <strong>2. 精準修補 Q4 獲利缺口</strong>
+                  <span>鎖定營益率低谷季度控管促銷折讓、人工排班與報廢耗損，推動全年淨利重返成長軌道。</span>
+                </div>
+                <div class="value-item">
+                  <strong>3. 模組化資料驅動架構</strong>
+                  <span>前端純靜態網頁即可實現互動簡報、動態圖表與自訂資料匯入，零伺服器成本、快速套用任何企業。</span>
+                </div>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <a class="cta-pill" href="dashboard.html">📊 開啟財報戰情室</a>
+              <a class="cta-pill secondary" href="calculator.html">🧮 損益兩平試算機</a>
+              <a class="cta-pill secondary" href="index.html">🏠 返回個人首頁</a>
+            </div>
+          </div>
+
+          <div class="refs-card">
+            <div>
+              <h4>📚 完整參考資料與查核出處</h4>
+              <div class="ref-link-list">
+                <a class="ref-item" href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">
+                  <strong>1. 台灣證券交易所 公開資訊觀測站 (MOPS)</strong>
+                  <span>https://mops.twse.com.tw/</span>
+                </a>
+                <a class="ref-item" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">
+                  <strong>2. Goodinfo! 台灣股市資訊網 — 統一超 (2912) 季度財報明細</strong>
+                  <span>https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912</span>
+                </a>
+                <a class="ref-item" href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">
+                  <strong>3. 財報狗 — 統一超 (2912) 財務分析頁</strong>
+                  <span>https://statementdog.com/analysis/2912</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="final-disclaimer">
+              <strong>📌 範例聲明：</strong>本提案簡報以【統一超 (2912)】公開財報資訊作為商業分析與作品集展示範例；採模組化架構設計，未來應用於自家企業提案時，僅需替換資料即可快速套用。<br /><br />
+              <strong>簡報製作：</strong>馬紫慧（萬能科技大學 企業管理系）｜Email：mazihui003@gmail.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>感謝聆聽！© 2026 馬紫慧｜萬能科技大學 企業管理系 商業軟體應用期末專題</span>
+        <div class="source-links">
+          <span>支援鍵盤 ← / → 切換｜列印 PDF 可匯出完整 6 頁</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部導覽列 -->
+  <footer class="deck-bottombar">
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" type="button">← 上一頁</button>
+      <button class="nav-btn" id="nextBtn" type="button">下一頁 →</button>
+    </div>
+
+    <div class="dots" id="dotsContainer" aria-label="投影片頁碼導覽"></div>
+
+    <div class="key-hint">
+      快捷鍵：<kbd>←</kbd> <kbd>→</kbd> 或 <kbd>Space</kbd> 切換投影片
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      const progressBar = document.getElementById("progressBar");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dotsContainer = document.getElementById("dotsContainer");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const printBtn = document.getElementById("printBtn");
+
+      let currentIndex = 0;
+
+      // 建立頁碼圓點
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `跳至第 ${idx + 1} 頁`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = Array.from(dotsContainer.querySelectorAll(".dot"));
+
+      function formatNum(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function updateUI() {
+        slides.forEach((slide, idx) => {
+          slide.classList.remove("active", "prev");
+          if (idx === currentIndex) {
+            slide.classList.add("active");
+          } else if (idx < currentIndex) {
+            slide.classList.add("prev");
+          }
+        });
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentIndex);
+        });
+        const pct = ((currentIndex + 1) / total) * 100;
+        progressBar.style.width = `${pct}%`;
+        pageIndicator.textContent = `${formatNum(currentIndex + 1)} / ${formatNum(total)}`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+
+        // 切換至圖表頁時觸發 resize 以確保 Chart.js 尺寸正確
+        if (currentIndex === 2 && window.pitchFinanceChartInstance) {
+          setTimeout(() => window.pitchFinanceChartInstance.resize(), 120);
+        }
+      }
+
+      function goToSlide(idx) {
+        if (idx < 0 || idx >= total) return;
+        currentIndex = idx;
+        updateUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+      // 鍵盤導覽：← / → / 空白鍵 / Home / End
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goToSlide(total - 1);
+        }
+      });
+
+      // 觸控滑動支援
+      let touchStartX = 0;
+      const stage = document.getElementById("deckStage");
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 60) {
+          if (diff < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // 全螢幕切換
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        const label = fullscreenBtn.querySelector(".btn-text");
+        if (label) {
+          label.textContent = document.fullscreenElement ? "離開全螢幕" : "全螢幕播放";
+        }
+      });
+
+      // 列印 / 匯出 PDF
+      printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      // 初始化 Chart.js 雙軸趨勢圖（統一超 2912，資料同步 dashboard.html）
+      function initChart() {
+        const ctx = document.getElementById("pitchFinanceChart");
+        if (!ctx || typeof Chart === "undefined") return;
+
+        const labels = [
+          "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4",
+          "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4"
+        ];
+        const revenueData = [810.71, 828.41, 878.81, 861.40, 846.41, 873.80, 889.29, 897.85];
+        const grossMarginData = [33.90, 34.27, 34.06, 34.39, 33.95, 34.43, 35.01, 34.07];
+        const opMarginData = [4.50, 4.43, 4.21, 3.43, 4.28, 4.43, 4.26, 2.95];
+
+        window.pitchFinanceChartInstance = new Chart(ctx, {
+          data: {
+            labels,
+            datasets: [
+              {
+                type: "bar",
+                label: "營業收入（億元）",
+                data: revenueData,
+                backgroundColor: labels.map((l) => l.startsWith("2025") ? "rgba(47, 73, 61, 0.85)" : "rgba(118, 156, 136, 0.58)"),
+                borderRadius: 6,
+                barPercentage: 0.62,
+                yAxisID: "yRev",
+                order: 2
+              },
+              {
+                type: "line",
+                label: "毛利率（%）",
+                data: grossMarginData,
+                borderColor: "#d97736",
+                backgroundColor: "#d97736",
+                borderWidth: 2.5,
+                pointRadius: 4.5,
+                pointHoverRadius: 6,
+                tension: 0.28,
+                yAxisID: "yPct",
+                order: 1
+              },
+              {
+                type: "line",
+                label: "營益率（%）",
+                data: opMarginData,
+                borderColor: "#2563eb",
+                backgroundColor: "#2563eb",
+                borderDash: [5, 4],
+                borderWidth: 2,
+                pointRadius: 3.5,
+                pointHoverRadius: 5,
+                tension: 0.28,
+                yAxisID: "yOp",
+                order: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  usePointStyle: true,
+                  padding: 14,
+                  font: { size: 11, weight: "600" },
+                  color: "#26332f"
+                }
+              },
+              tooltip: {
+                backgroundColor: "rgba(22, 34, 30, 0.94)",
+                padding: 11,
+                cornerRadius: 8,
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.dataset.yAxisID === "yRev") return ` ${ctx.dataset.label}：${ctx.parsed.y.toFixed(2)} 億元`;
+                    return ` ${ctx.dataset.label}：${ctx.parsed.y.toFixed(2)}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: "#4b5a54", font: { size: 11, weight: "600" } }
+              },
+              yRev: {
+                type: "linear",
+                position: "left",
+                min: 760,
+                max: 930,
+                title: { display: true, text: "營業收入（億元）", color: "#2f493d", font: { size: 11, weight: "700" } },
+                grid: { color: "#e6ede8" },
+                ticks: { color: "#4b5a54", font: { size: 11 } }
+              },
+              yPct: {
+                type: "linear",
+                position: "right",
+                min: 33,
+                max: 35.6,
+                title: { display: true, text: "毛利率（%）", color: "#d97736", font: { size: 11, weight: "700" } },
+                grid: { drawOnChartArea: false },
+                ticks: { color: "#b45309", font: { size: 11 }, callback: (v) => v.toFixed(1) + "%" }
+              },
+              yOp: {
+                type: "linear",
+                position: "right",
+                display: false,
+                min: 1.5,
+                max: 7.5
+              }
+            }
+          }
+        });
+      }
+
+      updateUI();
+      initChart();
+    })();
+  </script>
+</body>
+</html>
