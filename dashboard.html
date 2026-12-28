@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="企業財報與營運多維度戰情室（Web BI Dashboard）— 以統一超（2912）近 8 季公開財報作為示範，支援 CSV/Excel 自訂資料匯入與動態連動分析。" />
-  <title>企業財報與營運多維度戰情室｜統一超（2912）Web BI Dashboard</title>
+  <meta name="description" content="企業財報與營運多維度戰情室（Web BI Dashboard）— 以華航（2610）近 8 季公開財報作為示範，支援 CSV/Excel 自訂資料匯入與動態連動分析。" />
+  <title>企業財報與營運多維度戰情室｜華航（2610）Web BI Dashboard</title>
   <!-- CDN: Chart.js 4.4.4 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <!-- CDN: SheetJS (xlsx) 0.18.5 -->
@@ -860,8 +860,8 @@
     <!-- 高階主管戰情室標題區 -->
     <header class="hero-banner">
       <div>
-        <div class="hero-eyebrow" id="heroEyebrow">Executive Web BI · TWSE 2912</div>
-        <h1 class="hero-title" id="heroTitle">統一超（2912）財報與營運多維度戰情室</h1>
+        <div class="hero-eyebrow" id="heroEyebrow">Executive Web BI · TWSE 2610</div>
+        <h1 class="hero-title" id="heroTitle">華航（2610）財報與營運多維度戰情室</h1>
         <p class="hero-subtitle" id="heroSubtitle">
           整合近 8 季（2024 Q1–2025 Q4）合併損益核心指標，支援年度／季度交叉切片、動態樞紐加總與自訂 CSV / Excel 企業營運資料無縫匯入。
         </p>
@@ -1028,18 +1028,18 @@
           <div class="source-card-title">1. 台灣證券交易所 公開資訊觀測站（MOPS）↗</div>
           <div class="source-card-url">https://mops.twse.com.tw/</div>
         </a>
-        <a class="source-card-link" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">
-          <div class="source-card-title">2. Goodinfo！台灣股市資訊網（統一超 2912 財報明細）↗</div>
-          <div class="source-card-url">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912</div>
+        <a class="source-card-link" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2610" target="_blank" rel="noopener noreferrer">
+          <div class="source-card-title">2. Goodinfo！台灣股市資訊網（華航 2610 財報明細）↗</div>
+          <div class="source-card-url">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2610</div>
         </a>
-        <a class="source-card-link" href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer">
-          <div class="source-card-title">3. 財報狗（統一超 2912 財務分析頁）↗</div>
-          <div class="source-card-url">https://statementdog.com/analysis/2912</div>
+        <a class="source-card-link" href="https://statementdog.com/analysis/2610" target="_blank" rel="noopener noreferrer">
+          <div class="source-card-title">3. 財報狗（華航 2610 財務分析頁）↗</div>
+          <div class="source-card-url">https://statementdog.com/analysis/2610</div>
         </a>
       </div>
       <div class="footer-disclaimer">
         <strong>資料說明與免責聲明：</strong>
-        本儀表板內建之統一超（2912）2024 Q1 至 2025 Q4 財務數據（單位：新台幣億元，四捨五入至小數點後兩位；部分季度係依公開合併財務報告換算整理，原始細項以新台幣千元計）僅供商業分析方法展示與作品集參考，不構成任何投資建議。實際法定財務報表與最新更正數字，請一律以台灣證券交易所公開資訊觀測站（MOPS）公告為準。使用者透過「匯入本公司資料」上傳之 CSV / Excel 檔案僅於瀏覽器本地端（Client-side）運算處理，不會上傳至任何外部伺服器。
+        本儀表板內建之華航（2610）2024 Q1 至 2025 Q4 財務數據（單位：新台幣億元，四捨五入至小數點後兩位；部分季度係依公開合併財務報告換算整理，原始細項以新台幣千元計）僅供商業分析方法展示與作品集參考，不構成任何投資建議。實際法定財務報表與最新更正數字，請一律以台灣證券交易所公開資訊觀測站（MOPS）公告為準。使用者透過「匯入本公司資料」上傳之 CSV / Excel 檔案僅於瀏覽器本地端（Client-side）運算處理，不會上傳至任何外部伺服器。
       </div>
     </footer>
 
@@ -1047,23 +1047,23 @@
 
   <script>
     (() => {
-      // ===== 1. 示範資料：統一超（2912）近 8 季公開合併財報核心數據（單位：新台幣億元） =====
+      // ===== 1. 示範資料：華航（2610）近 8 季公開合併財報核心數據（單位：新台幣億元） =====
       const DEMO_META = {
-        companyName: "統一超",
-        stockCode: "2912",
+        companyName: "華航",
+        stockCode: "2610",
         unit: "新台幣億元",
         sourceLabel: "公開資訊觀測站 / Goodinfo / 財報狗"
       };
 
       const DEMO_DATA = [
-        { year: 2024, quarter: "Q1", revenue: 810.71, grossProfit: 274.80, operatingIncome: 36.52, netIncome: 34.38, grossMargin: 33.90, opMargin: 4.50 },
-        { year: 2024, quarter: "Q2", revenue: 828.41, grossProfit: 283.89, operatingIncome: 36.69, netIncome: 39.50, grossMargin: 34.27, opMargin: 4.43 },
-        { year: 2024, quarter: "Q3", revenue: 878.81, grossProfit: 299.34, operatingIncome: 36.96, netIncome: 34.95, grossMargin: 34.06, opMargin: 4.21 },
-        { year: 2024, quarter: "Q4", revenue: 861.40, grossProfit: 296.25, operatingIncome: 29.56, netIncome: 28.59, grossMargin: 34.39, opMargin: 3.43 },
-        { year: 2025, quarter: "Q1", revenue: 846.41, grossProfit: 287.35, operatingIncome: 36.20, netIncome: 34.02, grossMargin: 33.95, opMargin: 4.28 },
-        { year: 2025, quarter: "Q2", revenue: 873.80, grossProfit: 300.81, operatingIncome: 38.75, netIncome: 36.66, grossMargin: 34.43, opMargin: 4.43 },
-        { year: 2025, quarter: "Q3", revenue: 889.29, grossProfit: 311.33, operatingIncome: 37.87, netIncome: 33.80, grossMargin: 35.01, opMargin: 4.26 },
-        { year: 2025, quarter: "Q4", revenue: 897.85, grossProfit: 305.92, operatingIncome: 26.49, netIncome: 28.85, grossMargin: 34.07, opMargin: 2.95 }
+        { year: 2024, quarter: "Q1", revenue: 486.45, grossProfit: 75.97, operatingIncome: 38.52, netIncome: 34.10, grossMargin: 15.62, opMargin: 7.92 },
+        { year: 2024, quarter: "Q2", revenue: 502.69, grossProfit: 79.38, operatingIncome: 42.15, netIncome: 37.31, grossMargin: 15.79, opMargin: 8.39 },
+        { year: 2024, quarter: "Q3", revenue: 520.15, grossProfit: 92.15, operatingIncome: 52.78, netIncome: 42.00, grossMargin: 17.72, opMargin: 10.15 },
+        { year: 2024, quarter: "Q4", revenue: 529.51, grossProfit: 94.11, operatingIncome: 48.56, netIncome: 41.55, grossMargin: 17.77, opMargin: 9.17 },
+        { year: 2025, quarter: "Q1", revenue: 527.72, grossProfit: 96.20, operatingIncome: 56.51, netIncome: 46.56, grossMargin: 18.23, opMargin: 10.71 },
+        { year: 2025, quarter: "Q2", revenue: 513.33, grossProfit: 95.83, operatingIncome: 58.17, netIncome: 42.50, grossMargin: 18.67, opMargin: 11.33 },
+        { year: 2025, quarter: "Q3", revenue: 508.72, grossProfit: 82.39, operatingIncome: 42.97, netIncome: 33.45, grossMargin: 16.20, opMargin: 8.45 },
+        { year: 2025, quarter: "Q4", revenue: 541.62, grossProfit: 97.85, operatingIncome: 50.72, netIncome: 39.23, grossMargin: 18.07, opMargin: 9.36 }
       ];
 
       const QUARTER_ORDER = ["Q1", "Q2", "Q3", "Q4"];
@@ -1628,8 +1628,8 @@
             `<strong>表格註記：</strong>資料期間：${periodLabel}｜金額單位：${state.unit}（毛利率與營益率之年度小計／總計均以加權平均計算）。` +
             `引用來源：<span class="footnote-links">` +
             `<a class="source-link-inline" href="${SOURCE_LINKS.mops}" target="_blank" rel="noopener noreferrer">公開資訊觀測站（MOPS）↗</a>` +
-            `<a class="source-link-inline" href="${SOURCE_LINKS.goodinfo}" target="_blank" rel="noopener noreferrer">Goodinfo！統一超（2912）財報明細 ↗</a>` +
-            `<a class="source-link-inline" href="${SOURCE_LINKS.statementdog}" target="_blank" rel="noopener noreferrer">財報狗 統一超（2912）分析頁 ↗</a>` +
+            `<a class="source-link-inline" href="${SOURCE_LINKS.goodinfo}" target="_blank" rel="noopener noreferrer">Goodinfo！華航（2610）財報明細 ↗</a>` +
+            `<a class="source-link-inline" href="${SOURCE_LINKS.statementdog}" target="_blank" rel="noopener noreferrer">財報狗 華航（2610）分析頁 ↗</a>` +
             `</span>`;
         } else {
           el.tableFootnote.innerHTML =
